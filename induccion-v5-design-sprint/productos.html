@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Productos — Induccion Agrefert</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Maven+Pro:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="img/logo.png">
+    <meta name="description" content="Catalogo de fertilizantes, bioinsumos e identidad de marca">
+    <meta name="theme-color" content="#1BB275">
+    <link rel="stylesheet" href="styles.css">
+<script>
+    (function(){var t=localStorage.getItem('agrefert-theme');if(t==='dark'){document.documentElement.setAttribute('data-theme','dark')}})();
+</script>
+</head>
+<body>
+<!-- ─── PROGRESS BAR ─── -->
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<!-- ─── NAVBAR ─── -->
+<nav class="topnav" id="topnav">
+    <div class="topnav-inner">
+        <a href="index.html" class="logo"><img src="img/logo.png" alt="Agrefert" class="logo-light"><img src="img/logo_white.png" alt="Agrefert" class="logo-dark"></a>
+        <div class="nav-links">
+            <a href="empresa.html">La Empresa</a>
+            <a href="equipo.html">Equipo</a>
+            <a href="productos.html" class="current">Productos</a>
+            <a href="documentacion.html">Documentación</a>
+            <a href="operaciones.html">Operaciones</a>
+            <a href="manuales.html">Manuales</a>
+        </div>
+        <div class="nav-actions">
+            <button class="search-trigger" onclick="openSearch()" aria-label="Buscar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg><span class="search-shortcut">⌘K</span></button>
+            <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" aria-label="Cambiar tema">☾</button>
+            <button class="hamburger" id="hamburgerBtn" aria-label="Menu"><span></span><span></span><span></span></button>
+        </div>
+    </div>
+</nav>
+
+<!-- ─── SEARCH MODAL ─── -->
+<div class="search-modal" id="searchModal">
+    <div class="search-overlay" onclick="closeSearch()"></div>
+    <div class="search-container">
+        <div class="search-input-wrap">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            <input type="text" id="searchInput" placeholder="Buscar en toda la induccion..." autocomplete="off">
+            <kbd>ESC</kbd>
+        </div>
+        <div class="search-results" id="searchResults"></div>
+    </div>
+</div>
+
+<!-- ─── PAGE HEADER ─── -->
+<div class="page-header">
+    <div class="container">
+        <div class="breadcrumb">
+            <a href="index.html">Inicio</a>
+            <span>/</span>
+            <span>Productos</span>
+        </div>
+        <h1 class="page-title">Productos</h1>
+        <p class="page-subtitle">88.412 toneladas vendidas en 2025 en cuatro líneas de producto</p>
+    </div>
+</div>
+
+<!-- ─── PRODUCTOS SECTION ─── -->
+<section class="section">
+    <div class="container">
+        <div class="reveal">
+            <div class="section-header">
+                <span class="section-tag">Portfolio</span>
+                <h2 class="section-title">Nuestros Productos</h2>
+            </div>
+            <div class="section-divider"></div>
+            <p class="section-subtitle">Cuatro lineas de productos para cubrir cada necesidad del productor argentino — 53,6% del volumen son marcas propias</p>
+        </div>
+
+        <!-- PRODUCT MIX VISUALIZATION -->
+        <div class="mix-visual reveal">
+            <div class="pie-chart"><div class="pie-center">88.412 t<br><span style="font-size:0.75rem; opacity:0.8;">total</span></div></div>
+            <div class="pie-legend">
+                <div class="legend-item"><div class="legend-dot" style="background:var(--brand-blue-dark);"></div><span><strong>Commodities</strong> — 40.996 t (46,4%)</span></div>
+                <div class="legend-item"><div class="legend-dot" style="background:var(--brand-blue);"></div><span><strong>Zurko (Liquid Blends)</strong> — 34.504 t (39,0%)</span></div>
+                <div class="legend-item"><div class="legend-dot" style="background:var(--brand-orange);"></div><span><strong>Chacarero (Solid Blends)</strong> — 12.913 t (14,6%)</span></div>
+            </div>
+        </div>
+
+        <!-- PRODUCT LINES GRID -->
+        <div class="product-lines-container">
+            <!-- COMMODITIES -->
+            <div class="product-line line-commodities reveal reveal-delay-1">
+                <div class="product-line-header">
+                    <div class="line-icon">📦</div>
+                    <div class="line-info">
+                        <h3>Commodities</h3>
+                        <p>Fertilizantes granulados de uso masivo — 40.996 t vendidas (46,4% del mix)</p>
+                    </div>
+                    <div class="line-color-tag" style="background-color: var(--brand-blue-dark);"></div>
+                </div>
+                <table class="product-table">
+                    <thead><tr><th>Producto</th><th>Grado Técnico</th><th>Uso Principal</th></tr></thead>
+                    <tbody>
+                        <tr><td class="product-name">Urea Perlada / Granulada</td><td>46-0-0</td><td>Trigo, maíz, soja, girasol — alta concentración de nitrógeno</td></tr>
+                        <tr><td class="product-name">Sulfato de Amonio</td><td>21-0-0-24S</td><td>Maíz, girasol, trigo — nitrógeno + azufre</td></tr>
+                        <tr><td class="product-name">Sulfato de Calcio</td><td>0-0-0-18S-30Ca</td><td>Soja, girasol — corrector de acidez, calcio y azufre</td></tr>
+                        <tr><td class="product-name">MAP (Fosfato Monoamónico)</td><td>11-52-0</td><td>Trigo, maíz, girasol — fosfatado de alta solubilidad</td></tr>
+                        <tr><td class="product-name">Cloruro de Potasio</td><td>0-0-60</td><td>Maíz, girasol — potasio para resistencia al estrés</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- ZURKO -->
+            <div class="product-line line-zurko reveal reveal-delay-2">
+                <div class="product-line-header">
+                    <div class="line-icon">💧</div>
+                    <div class="line-info">
+                        <h3>Zurko</h3>
+                        <p>Fertilizantes liquidos de alta tecnologia — 34.504 t vendidas (39% del mix). Producto estrella de Agrefert</p>
+                    </div>
+                    <div class="line-color-tag" style="background-color: var(--brand-blue);"></div>
+                </div>
+                <table class="product-table">
+                    <thead><tr><th>Producto</th><th>Grado Técnico</th><th>Uso Principal</th><th>Diferencial</th></tr></thead>
+                    <tbody>
+                        <tr><td class="product-name">Zurko NS ⭐</td><td>27-0-0-3S</td><td>Trigo, maíz — líquido NS, sin volatilización, relación 9:1, pH neutro. No produce fitotoxicidad hasta 700 L/ha</td><td>0% volatilización vs. urea tradicional</td></tr>
+                        <tr><td class="product-name">Zurko Max</td><td>27-0-0-3S-0,05Zn</td><td>Maíz — NS + zinc quelatado grado alimenticio (8-10x más eficiente que sales)</td><td>Zinc quelatado 8-10x más biodisponible</td></tr>
+                        <tr><td class="product-name">Zurko Foliar</td><td>20% N</td><td>Trigo, soja — nutrición foliar en estrés</td><td>Formulación balanceada para aplicación foliar</td></tr>
+                        <tr><td class="product-name">Zurko Foliar Max</td><td>20% N + 0,05% Zn</td><td>Trigo, soja — foliar con zinc quelatado</td><td>Sinergia N + Zn quelatado</td></tr>
+                        <tr><td class="product-name">Zurko Foliar Max Bio</td><td>20% N + 0,05% Zn + bacterias</td><td>Soja, maíz — foliar con bacterias solubilizadoras de fósforo (Bactools)</td><td>Co-nutrición + bioestimulación</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- CHACARERO -->
+            <div class="product-line line-chacarero reveal reveal-delay-3">
+                <div class="product-line-header">
+                    <div class="line-icon">🌾</div>
+                    <div class="line-info">
+                        <h3>Chacarero</h3>
+                        <p>Mezclas solidas personalizadas — 12.913 t vendidas (14,6% del mix). Formulacion propia en planta</p>
+                    </div>
+                    <div class="line-color-tag" style="background-color: var(--brand-orange);"></div>
+                </div>
+                <table class="product-table">
+                    <thead><tr><th>Producto</th><th>Grado Técnico</th><th>Uso Principal</th><th>Diferencial</th></tr></thead>
+                    <tbody>
+                        <tr><td class="product-name">ANSUL</td><td>30-0-0-8S</td><td>Maíz, trigo — 100% N nítrico y amoniacal (sin ureico), mínima volatilización. Para fertirriego</td><td>Libre de ureico, mínima volatilización</td></tr>
+                        <tr><td class="product-name">Nitro C</td><td>28-0-0-4S-5Ca</td><td>Maíz, trigo — nitrógeno nítrico/amoniacal + azufre + calcio. Se puede volear</td><td>Voleo + fertirriego, perfil balanceado</td></tr>
+                        <tr><td class="product-name">Urea Azufrada</td><td>41-5-0</td><td>Trigo — perfil proteico del grano</td><td>Optimizado para calidad panadera</td></tr>
+                        <tr><td class="product-name">Urea S Reforzada</td><td>40-3-0-4Ca</td><td>Trigo, girasol — nitrógeno, azufre y calcio</td><td>Sinergia N-S-Ca para proteína + rendimiento</td></tr>
+                        <tr><td class="product-name">ANSCA</td><td>28-0-0-4S-5Ca</td><td>Maíz — nitrógeno, azufre y calcio</td><td>Formulación balanceada para maíz</td></tr>
+                        <tr><td class="product-name">Nitro C Mix</td><td>13,5-0-24-2S-3Ca-18Cl</td><td>Soja — equilibrio nutricional completo con potasio</td><td>Nutrición integral para leguminosas</td></tr>
+                        <tr><td class="product-name">NPS</td><td>13-40-0-6S</td><td>Trigo, girasol — arranque de ciclo</td><td>Fósforo de alta disponibilidad</td></tr>
+                        <tr><td class="product-name">NPS MAX</td><td>13-40-0-6S + 0,05Zn</td><td>Maíz — eficiencia de fertilización con zinc</td><td>Zinc quelatado para mejor absorción</td></tr>
+                        <tr><td class="product-name">NPSCa</td><td>8,25-39-0-4,5S-7,5Ca</td><td>Maíz, trigo — fósforo, azufre y calcio</td><td>Multiminerales en un gránulo</td></tr>
+                        <tr><td class="product-name">Mezcla Química 8-40</td><td>8-40-0-5S-8Ca</td><td>Superadora de la 7-40 física. Todos los nutrientes en cada gránulo, sin polvo</td><td>0% polvo vs. mezcla física tradicional</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- BACTOOLS -->
+            <div class="product-line line-bactools reveal reveal-delay-4">
+                <div class="product-line-header">
+                    <div class="line-icon">🧬</div>
+                    <div class="line-info">
+                        <h3>Bactools</h3>
+                        <p>Bioinsumos agricolas de ultima generacion — Microorganismos beneficos del cepario propio de +500 cepas</p>
+                    </div>
+                    <div class="line-color-tag" style="background-color: var(--brand-green);"></div>
+                </div>
+                <table class="product-table">
+                    <thead><tr><th>Producto</th><th>Estado</th><th>Detalle</th></tr></thead>
+                    <tbody>
+                        <tr><td class="product-name">B4 (Consorcio bacteriano)</td><td><span class="badge badge-success">Registrado ARG</span></td><td>Bioestímulo anti-estrés + ISR. Validado en trigo, maíz, soja. Foliar 1 L/ha</td></tr>
+                        <tr><td class="product-name">BSP (Solubilizadoras de P)</td><td><span class="badge badge-success">Registrado ARG</span></td><td>Bacterias solubilizadoras de fósforo. Producción 2.000 L</td></tr>
+                        <tr><td class="product-name">BSN (Probiótico Natto)</td><td><span class="badge badge-warning">En trámite</span></td><td>Probiótico animal (Bacillus subtilis). Ensayos con FCV-UNL en terneros</td></tr>
+                        <tr><td class="product-name">Zurko Bio</td><td><span class="badge badge-info">Comercial</span></td><td>90% Zurko + 10% B4: co-nutrición + bioestimulación. ROI +5% maíz, +2-6% soja</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ─── DATO CLAVE CALLOUT ─── -->
+        <div class="card reveal" style="background: linear-gradient(135deg, rgba(255,178,57,0.08), rgba(27,178,117,0.06)); border: 2px solid var(--brand-orange); border-radius: var(--radius); padding: 2rem; margin-top: 3rem; max-width: 800px; margin-left: auto; margin-right: auto;">
+            <div style="display: flex; align-items: flex-start; gap: 1.5rem;">
+                <div style="font-size: 1.5rem; font-weight: 700; color: var(--brand-orange); min-width: 50px; text-align: center;">📊</div>
+                <div>
+                    <h3 style="color: var(--text-primary); margin-bottom: 0.5rem; font-size: 1.05rem; font-weight: 700;">Dato Clave 2025</h3>
+                    <p style="color: var(--text-secondary); font-size: 0.95rem; line-height: 1.7; margin: 0;"><strong style="color: var(--text-primary);">53,6% del volumen 2025 fue de marcas propias</strong> — señal de la transición hacia mayor valor agregado.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ─── IDENTIDAD DE MARCA SECTION ─── -->
+<section class="section">
+    <div class="container">
+        <div class="reveal">
+            <div class="section-header">
+                <span class="section-tag">Branding</span>
+                <h2 class="section-title">Identidad de Marca</h2>
+            </div>
+            <div class="section-divider"></div>
+            <p class="section-subtitle">Guidelines visuales, paleta cromática, tipografía y logos oficiales</p>
+        </div>
+
+        <!-- LOGOS SECTION -->
+        <div class="reveal" style="margin-bottom: 2rem;">
+            <h3 style="color:var(--text-primary); margin-bottom:0.75rem; font-size:1.15rem; font-weight:700;">Logos Oficiales</h3>
+            <p style="color:var(--text-secondary); font-size:0.9rem; margin-bottom:1.5rem;">Nuestro isologo combina una hoja (nutrición vegetal) con una gota (fertilizantes líquidos), representando la esencia de Agrefert.</p>
+        </div>
+
+        <div class="logo-gallery">
+            <div class="logo-card reveal reveal-delay-1">
+                <img src="img/isologo.png" alt="Agrefert Isologo">
+                <div class="logo-name">Isologo</div>
+                <div class="logo-desc">Icono solo: hoja + gota</div>
+            </div>
+            <div class="logo-card reveal reveal-delay-2">
+                <img src="img/logo.png" alt="Agrefert Logo">
+                <div class="logo-name">Imagotipo</div>
+                <div class="logo-desc">Texto Agrefert + icono</div>
+            </div>
+            <div class="logo-card reveal reveal-delay-3">
+                <img src="img/logo_fert.png" alt="Agrefert Fertilizantes">
+                <div class="logo-name">Imagotipo con bajada</div>
+                <div class="logo-desc">Agrefert + FERTILIZANTES</div>
+            </div>
+            <div class="logo-card reveal reveal-delay-4">
+                <img src="img/logo_fert_white.png" alt="Agrefert Blanco">
+                <div class="logo-name">Versión blanco</div>
+                <div class="logo-desc">Para fondos oscuros</div>
+            </div>
+            <div class="logo-card reveal reveal-delay-5">
+                <img src="img/chacarero.png" alt="Chacarero">
+                <div class="logo-name">Chacarero</div>
+                <div class="logo-desc">Línea de mezclas sólidas</div>
+            </div>
+            <div class="logo-card reveal reveal-delay-6">
+                <img src="img/zurko.png" alt="Zurko">
+                <div class="logo-name">Zurko</div>
+                <div class="logo-desc">Línea de fertilizantes líquidos</div>
+            </div>
+            <div class="logo-card reveal reveal-delay-7">
+                <img src="img/zurkomax.png" alt="ZurkoMax">
+                <div class="logo-name">ZurkoMax</div>
+                <div class="logo-desc">Línea premium de líquidos</div>
+            </div>
+            <div class="logo-card reveal reveal-delay-8">
+                <img src="img/commodities.png" alt="Commodities">
+                <div class="logo-name">Commodities</div>
+                <div class="logo-desc">Línea de granulados simples</div>
+            </div>
+        </div>
+
+        <!-- COLOR PALETTE SECTION -->
+        <div style="margin-top: 3rem;">
+            <div class="reveal" style="margin-bottom: 2rem;">
+                <h3 style="color:var(--text-primary); margin-bottom:0.75rem; font-size:1.15rem; font-weight:700;">Paleta Cromática</h3>
+            </div>
+
+            <!-- PRIMARY COLORS -->
+            <div class="color-group reveal">
+                <div class="color-group-title">Colores Primarios — Isologo</div>
+                <div class="brand-colors">
+                    <div class="color-swatch">
+                        <div class="swatch-color" style="background:#1BB275;"></div>
+                        <div class="swatch-info"><span class="swatch-name">Verde Agrefert</span><span class="swatch-hex">#1BB275</span></div>
+                    </div>
+                    <div class="color-swatch">
+                        <div class="swatch-color" style="background:#00BFE3;"></div>
+                        <div class="swatch-info"><span class="swatch-name">Cyan Agrefert</span><span class="swatch-hex">#00BFE3</span></div>
+                    </div>
+                    <div class="color-swatch">
+                        <div class="swatch-color" style="background:#212121;"></div>
+                        <div class="swatch-info"><span class="swatch-name">Dark</span><span class="swatch-hex">#212121</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PRODUCT COLORS -->
+            <div class="color-group reveal">
+                <div class="color-group-title">Colores Primarios — Productos</div>
+                <div class="brand-colors">
+                    <div class="color-swatch">
+                        <div class="swatch-color" style="background:#FF9239;"></div>
+                        <div class="swatch-info"><span class="swatch-name">Chacarero</span><span class="swatch-hex">#FF9239</span></div>
+                    </div>
+                    <div class="color-swatch">
+                        <div class="swatch-color" style="background:#1877F2;"></div>
+                        <div class="swatch-info"><span class="swatch-name">Zurko</span><span class="swatch-hex">#1877F2</span></div>
+                    </div>
+                    <div class="color-swatch">
+                        <div class="swatch-color" style="background:#0A50CC;"></div>
+                        <div class="swatch-info"><span class="swatch-name">Commodities</span><span class="swatch-hex">#0A50CC</span></div>
+                    </div>
+                    <div class="color-swatch">
+                        <div class="swatch-color" style="background:#FFBC00;"></div>
+                        <div class="swatch-info"><span class="swatch-name">Amarillo</span><span class="swatch-hex">#FFBC00</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECONDARY COLORS -->
+            <div class="color-group reveal">
+                <div class="color-group-title">Colores Secundarios — Acentos</div>
+                <div class="brand-colors">
+                    <div class="color-swatch">
+                        <div class="swatch-color" style="background:#90F1AC;"></div>
+                        <div class="swatch-info"><span class="swatch-name">Verde Claro</span><span class="swatch-hex">#90F1AC</span></div>
+                    </div>
+                    <div class="color-swatch">
+                        <div class="swatch-color" style="background:#CFFCDE;"></div>
+                        <div class="swatch-info"><span class="swatch-name">Verde Pastel</span><span class="swatch-hex">#CFFCDE</span></div>
+                    </div>
+                    <div class="color-swatch">
+                        <div class="swatch-color" style="background:#83F6FF;"></div>
+                        <div class="swatch-info"><span class="swatch-name">Cyan Claro</span><span class="swatch-hex">#83F6FF</span></div>
+                    </div>
+                    <div class="color-swatch">
+                        <div class="swatch-color" style="background:#AEF9FF;"></div>
+                        <div class="swatch-info"><span class="swatch-name">Cyan Pastel</span><span class="swatch-hex">#AEF9FF</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TYPOGRAPHY SECTION -->
+        <div style="margin-top: 3rem;">
+            <div class="reveal" style="margin-bottom: 2rem;">
+                <h3 style="color:var(--text-primary); margin-bottom:0.75rem; font-size:1.15rem; font-weight:700;">Tipografía</h3>
+                <p style="color:var(--text-secondary); font-size:0.9rem;">La marca utiliza Maven Pro como tipografía principal. Para textos extensos se recomienda Proxima Nova Regular.</p>
+            </div>
+
+            <div class="typo-sample">
+                <div class="typo-row reveal">
+                    <span class="typo-label">Maven Pro Bold<br><span style="font-size:0.7rem; opacity:0.7;">Logo &amp; encabezados</span></span>
+                    <span class="typo-preview-bold">Agrefert Fertilizantes</span>
+                </div>
+                <div class="typo-row reveal">
+                    <span class="typo-label">Maven Pro Regular<br><span style="font-size:0.7rem; opacity:0.7;">Títulos &amp; subtítulos</span></span>
+                    <span class="typo-preview-regular">Nutrición vegetal de calidad</span>
+                </div>
+                <div class="typo-row reveal">
+                    <span class="typo-label">Inter / Body<br><span style="font-size:0.7rem; opacity:0.7;">Textos &amp; párrafos</span></span>
+                    <span class="typo-preview-body">Somos una empresa argentina dedicada a la elaboración y distribución de fertilizantes sólidos y líquidos, contribuyendo con el sector agropecuario.</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer class="footer">
+    <div class="footer-content container">
+        <div class="footer-brand">
+            <img src="img/logo_fert_white.png" alt="Agrefert" class="footer-logo">
+            <p class="footer-desc">Sitio de induccion para nuevos colaboradores de Agrefert AR SA.</p>
+        </div>
+        <div class="footer-info">
+            <p class="footer-copyright">&copy; 2026 Agrefert AR SA &mdash; Ruta Nacional 9 Km 234, Ramallo, Buenos Aires</p>
+            <p style="opacity:0.35; font-size:0.72rem; margin-top:0.5rem;">Sitio de induccion &mdash; Uso interno</p>
+        </div>
+    </div>
+</footer>
+
+<!-- ─── BACK TO TOP ─── -->
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Volver arriba">↑</button>
+
+<!-- ─── JAVASCRIPT ─── -->
+<script>
+(function() {
+    // Scroll reveal with IntersectionObserver
+    const observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.reveal, .reveal-scale, .reveal-left, .reveal-right, [class*="reveal-delay"]').forEach(function(el) { observer.observe(el); });
+
+    // Scroll progress bar
+    var progressBar = document.getElementById('scrollProgress');
+    var backToTop = document.getElementById('backToTop');
+    var topnav = document.getElementById('topnav');
+
+    window.addEventListener('scroll', function() {
+        var scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+        var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        var progress = (scrollTop / docHeight) * 100;
+        progressBar.style.width = progress + '%';
+
+        if (scrollTop > 600) {
+            backToTop.classList.add('visible');
+        } else {
+            backToTop.classList.remove('visible');
+        }
+
+        if (scrollTop > 10) {
+            topnav.classList.add('scrolled');
+        } else {
+            topnav.classList.remove('scrolled');
+        }
+    });
+
+    // Hamburger menu
+    var hamburgerBtn = document.getElementById('hamburgerBtn');
+    var navLinksEl = document.querySelector('.nav-links');
+    if (hamburgerBtn) {
+        hamburgerBtn.addEventListener('click', function() {
+            navLinksEl.classList.toggle('open');
+        });
+    }
+
+    // Close mobile menu on link click
+    document.querySelectorAll('.nav-links a').forEach(function(link) {
+        link.addEventListener('click', function() {
+            navLinksEl.classList.remove('open');
+        });
+    });
+})();
+</script>
+
+<script>
+function toggleTheme() {
+    var html = document.documentElement;
+    var current = html.getAttribute('data-theme');
+    var next = current === 'dark' ? 'light' : 'dark';
+    html.setAttribute('data-theme', next);
+    localStorage.setItem('agrefert-theme', next);
+    updateToggleIcon();
+}
+
+function updateToggleIcon() {
+    var btn = document.getElementById('themeToggle');
+    if (!btn) return;
+    var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    btn.innerHTML = isDark ? '☀' : '☾';
+    btn.title = isDark ? 'Modo claro' : 'Modo oscuro';
+}
+
+function openSearch() {
+    document.getElementById('searchModal').classList.add('active');
+    setTimeout(function(){ document.getElementById('searchInput').focus(); }, 100);
+}
+
+function closeSearch() {
+    document.getElementById('searchModal').classList.remove('active');
+    document.getElementById('searchInput').value = '';
+    document.getElementById('searchResults').innerHTML = '';
+}
+
+document.addEventListener('keydown', function(e) {
+    if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+        e.preventDefault();
+        openSearch();
+    }
+    if (e.key === 'Escape') {
+        closeSearch();
+    }
+});
+
+updateToggleIcon();
+
+var searchIndex=[{title:'Inicio',page:'index.html',section:'Dashboard de induccion'},{title:'Mision y Vision',page:'empresa.html',section:'Mision, vision y valores'},{title:'Historia',page:'empresa.html',section:'Timeline desde 1999'},{title:'Organigrama',page:'equipo.html',section:'Estructura del equipo'},{title:'Productos',page:'productos.html',section:'Lineas de fertilizantes'},{title:'Documentacion',page:'documentacion.html',section:'Drive y manuales'},{title:'Operaciones',page:'operaciones.html',section:'Planta, KPIs, calendario'},{title:'Manuales',page:'manuales.html',section:'Manuales internos'},{title:'Calendario Agricola',page:'operaciones.html#calendario',section:'Siembra, aplicacion y cosecha por zona'}];
+document.getElementById('searchInput').addEventListener('input',function(e){var q=e.target.value.toLowerCase().trim();var r=document.getElementById('searchResults');if(!q){r.innerHTML='<div class="search-empty">Escribi para buscar...</div>';return}var m=searchIndex.filter(function(i){return i.title.toLowerCase().includes(q)||i.section.toLowerCase().includes(q)});if(!m.length){r.innerHTML='<div class="search-empty">Sin resultados</div>';return}r.innerHTML=m.map(function(i){return '<a href="'+i.page+'" class="search-result-item"><div class="search-result-title">'+i.title+'</div><div class="search-result-desc">'+i.section+'</div></a>'}).join('')});
+</script>
+</body>
+</html>

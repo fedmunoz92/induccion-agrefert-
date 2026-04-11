@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuestro Equipo — Induccion Agrefert</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Maven+Pro:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="img/logo.png">
+    <meta name="description" content="Estructura organizacional y equipo de Agrefert">
+    <meta name="theme-color" content="#1BB275">
+    <link rel="stylesheet" href="styles.css">
+    <script>(function(){var t=localStorage.getItem('agrefert-theme');if(t==='dark'){document.documentElement.setAttribute('data-theme','dark')}})();</script>
+</head>
+<body>
+
+<!-- ─── SCROLL PROGRESS ─── -->
+<div id="scrollProgress" class="scroll-progress"></div>
+
+<!-- ─── TOPNAV ─── -->
+<nav class="topnav" id="topnav">
+    <div class="topnav-inner">
+        <a href="index.html" class="logo"><img src="img/logo.png" alt="Agrefert" class="logo-light"><img src="img/logo_white.png" alt="Agrefert" class="logo-dark"></a>
+        <div class="nav-links">
+            <a href="empresa.html">La Empresa</a>
+            <a href="equipo.html" class="current">Equipo</a>
+            <a href="productos.html">Productos</a>
+            <a href="documentacion.html">Documentación</a>
+            <a href="operaciones.html">Operaciones</a>
+            <a href="manuales.html">Manuales</a>
+        </div>
+        <div class="nav-actions">
+            <button class="search-trigger" onclick="openSearch()" aria-label="Buscar">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+                <span class="search-shortcut">⌘K</span>
+            </button>
+            <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" aria-label="Cambiar tema">☾</button>
+            <button class="hamburger" id="hamburgerBtn" aria-label="Menu"><span></span><span></span><span></span></button>
+        </div>
+    </div>
+</nav>
+
+<!-- ─── SEARCH MODAL ─── -->
+<div class="search-modal" id="searchModal">
+    <div class="search-overlay" onclick="closeSearch()"></div>
+    <div class="search-container">
+        <div class="search-input-wrap">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            <input type="text" id="searchInput" placeholder="Buscar en toda la induccion..." autocomplete="off">
+            <kbd>ESC</kbd>
+        </div>
+        <div class="search-results" id="searchResults"></div>
+    </div>
+</div>
+
+<!-- ─── PAGE HEADER ─── -->
+<div class="page-header">
+    <div class="page-header-content">
+        <div class="breadcrumb reveal">
+            <a href="index.html">Inicio</a>
+            <span>/</span>
+            <span>Equipo</span>
+        </div>
+        <h1 class="reveal">Nuestro Equipo</h1>
+        <p class="page-subtitle reveal">Conocé a las personas detrás de Agrefert y a quién contactar por cada tema</p>
+    </div>
+</div>
+
+<!-- ─── ORGANIGRAMA ─── -->
+<section id="organigrama">
+    <div class="container">
+        <div class="reveal">
+            <span class="section-tag">Equipo</span>
+            <h2 class="section-title">Estructura de la Empresa</h2>
+            <div class="section-divider"></div>
+            <p class="section-subtitle">Areas clave y su funcion dentro de Agrefert</p>
+        </div>
+
+        <!-- Team Summary Banner -->
+        <div class="team-summary reveal">
+            <span>+60 personas</span>
+            <span>•</span>
+            <span>6 áreas</span>
+            <span>•</span>
+            <span>Planta Ramallo + Oficinas Buenos Aires</span>
+        </div>
+
+        <!-- Leadership Heroes -->
+        <div class="leadership-grid reveal">
+            <div class="leadership-card reveal stagger-1" data-email="norberto.munoz@agrefert.com" data-phone="+54 336 4461777">
+                <div class="card-accent" style="background: linear-gradient(135deg, #1E40AF 0%, #3B82F6 100%);"></div>
+                <div class="leadership-avatar">NM</div>
+                <div class="leadership-content">
+                    <h3>Norberto Muñoz</h3>
+                    <p class="leadership-role">CEO & Board Director</p>
+                    <p class="leadership-desc">Fundador y lider estrategico de Agrefert desde 1999</p>
+                </div>
+            </div>
+
+            <div class="leadership-card reveal stagger-2" data-email="federico.munoz@agrefert.com" data-phone="+54 336 4461777">
+                <div class="card-accent" style="background: linear-gradient(135deg, #EA580C 0%, #FB923C 100%);"></div>
+                <div class="leadership-avatar" style="background: linear-gradient(135deg, #EA580C 0%, #FB923C 100%);">FM</div>
+                <div class="leadership-content">
+                    <h3>Federico Muñoz</h3>
+                    <p class="leadership-role">COO — Dirección Operativa</p>
+                    <p class="leadership-desc">Direccion de operaciones y eficiencia</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Areas Grid -->
+        <div class="areas-grid reveal">
+            <!-- Admin & Finanzas -->
+            <div class="area-column reveal stagger-1">
+                <div class="area-header" style="border-left-color: #3B82F6;">
+                    <div class="area-icon" style="background: #3B82F6;">💰</div>
+                    <div>
+                        <h3>Admin & Finanzas</h3>
+                        <span class="area-count">8 personas</span>
+                    </div>
+                </div>
+                <p class="area-description">Administración, contabilidad, tesorería y planificación financiera. Gestión integral con ERP Finnegans, formas de cobro diversificadas y gobernanza de cuentas corrientes.</p>
+                <div class="area-members">
+                    <!-- Gerente - Vacante -->
+                    <div class="member-card leader-highlight vacant-card">
+                        <div class="member-avatar leader vacant-avatar">?</div>
+                        <div class="member-info">
+                            <div class="member-name vacant-name">Vacante</div>
+                            <div class="member-role">Gerente de Admin & Finanzas</div>
+                            <span class="badge" style="background: rgba(234,179,8,0.15); color: #b45309; font-size: 0.65rem;">BUSQUEDA ABIERTA</span>
+                            <p class="vacant-cta" style="margin-top: 0.5rem; font-size: 0.75rem; color: var(--text-muted);">¿Conocés a alguien? Hablá con RRHH</p>
+                        </div>
+                    </div>
+
+                    <!-- Sub-area: Admin & Contabilidad -->
+                    <div class="sub-area-label" style="margin: 0.75rem 0 0.35rem; padding: 0.25rem 0.75rem; font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); border-left: 2px solid #3B82F6;">Admin & Contabilidad</div>
+
+                    <div class="member-card leader-highlight" data-email="luciana.posco@agrefert.com" data-phone="Int. 202">
+                        <div class="member-avatar leader">LP</div>
+                        <div class="member-info">
+                            <div class="member-name">Luciana Posco</div>
+                            <div class="member-role">Lider Admin & Contabilidad</div>
+                        </div>
+                    </div>
+                    <div class="member-card" data-email="lucia.ayala@agrefert.com">
+                        <div class="member-avatar">LA</div>
+                        <div class="member-info">
+                            <div class="member-name">Lucia Ayala</div>
+                            <div class="member-role">Aux. admin. contable</div>
+                        </div>
+                    </div>
+                    <div class="member-card" data-email="hector.ditullio@agrefert.com">
+                        <div class="member-avatar">HD</div>
+                        <div class="member-info">
+                            <div class="member-name">Hector Di Tullio</div>
+                            <div class="member-role">Aux. admin. contable</div>
+                        </div>
+                    </div>
+                    <div class="member-card" data-email="nazareno.aon@agrefert.com">
+                        <div class="member-avatar">NA</div>
+                        <div class="member-info">
+                            <div class="member-name">Nazareno Aon</div>
+                            <div class="member-role">Auxiliar contable</div>
+                            <span class="badge new">NUEVO</span>
+                        </div>
+                    </div>
+
+                    <!-- Sub-area: Finanzas -->
+                    <div class="sub-area-label" style="margin: 0.75rem 0 0.35rem; padding: 0.25rem 0.75rem; font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); border-left: 2px solid #3B82F6;">Finanzas</div>
+
+                    <div class="member-card leader-highlight" data-email="facundo.tomasella@agrefert.com" data-phone="Int. 201">
+                        <div class="member-avatar leader">FT</div>
+                        <div class="member-info">
+                            <div class="member-name">Facundo Tomasella</div>
+                            <div class="member-role">Lider de Finanzas</div>
+                        </div>
+                    </div>
+                    <div class="member-card" data-email="santiago.mayotti@agrefert.com" data-phone="Int. 203">
+                        <div class="member-avatar">SM</div>
+                        <div class="member-info">
+                            <div class="member-name">Santiago Mayotti</div>
+                            <div class="member-role">Analista de Finanzas</div>
+                        </div>
+                    </div>
+                    <div class="member-card" data-email="yuliana.alfo@agrefert.com">
+                        <div class="member-avatar">YA</div>
+                        <div class="member-info">
+                            <div class="member-name">Yuliana Alfo</div>
+                            <div class="member-role">Analista Cred. & Cbzas.</div>
+                        </div>
+                    </div>
+                    <div class="member-card" data-email="lucas.lypka@agrefert.com">
+                        <div class="member-avatar">LL</div>
+                        <div class="member-info">
+                            <div class="member-name">Lucas Lypka</div>
+                            <div class="member-role">Analista Cred. & Cbzas.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Comercial -->
+            <div class="area-column reveal stagger-2">
+                <div class="area-header" style="border-left-color: #10B981;">
+                    <div class="area-icon" style="background: #10B981;">📈</div>
+                    <div>
+                        <h3>Comercial</h3>
+                        <span class="area-count">7 personas</span>
+                    </div>
+                </div>
+                <p class="area-description">Gestión de ventas, desarrollo de mercado y relación con distribuidores en 21 provincias. Estrategia de segmentación por zona geográfica, tamaño de cuenta e importancia estratégica.</p>
+                <div class="area-members">
+                    <div class="member-card leader-highlight" data-email="nicolas.hernandez@agrefert.com" data-phone="Int. 301">
+                        <div class="member-avatar leader">NH</div>
+                        <div class="member-info">
+                            <div class="member-name">Nicolás Hernández</div>
+                            <div class="member-role">Líder Comercial</div>
+                        </div>
+                    </div>
+                    <div class="member-card" data-email="luis.cano@agrefert.com">
+                        <div class="member-avatar">LC</div>
+                        <div class="member-info">
+                            <div class="member-name">Luis Cano</div>
+                            <div class="member-role">Business Developer</div>
+                        </div>
+                    </div>
+                    <div class="member-card" data-email="alejandro.allen@agrefert.com">
+                        <div class="member-avatar">AA</div>
+                        <div class="member-info">
+                            <div class="member-name">Alejandro Allen</div>
+                            <div class="member-role">Business Developer</div>
+                        </div>
+                    </div>
+                    <div class="member-card" data-email="mario.lopez@agrefert.com">
+                        <div class="member-avatar">ML</div>
+                        <div class="member-info">
+                            <div class="member-name">Mario López</div>
+                            <div class="member-role">Business Developer</div>
+                        </div>
+                    </div>
+                    <div class="member-card" data-email="agustin.raffa@agrefert.com">
+                        <div class="member-avatar">AR</div>
+                        <div class="member-info">
+                            <div class="member-name">Agustín Raffa</div>
+                            <div class="member-role">Biz Dev & Logística</div>
+                        </div>
+                    </div>
+                    <div class="member-card" data-email="eugenio.sanmartino@agrefert.com">
+                        <div class="member-avatar">ES</div>
+                        <div class="member-info">
+                            <div class="member-name">Eugenio Sanmartino</div>
+                            <div class="member-role">Business Developer</div>
+                        </div>
+                    </div>
+                    <div class="member-card" data-email="mateo.castanier@agrefert.com">
+                        <div class="member-avatar">MC</div>
+                        <div class="member-info">
+                            <div class="member-name">Mateo Castanier</div>
+                            <div class="member-role">Business Developer</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Planta & Operaciones -->
+            <div class="area-column reveal stagger-3">
+                <div class="area-header" style="border-left-color: #F97316;">
+                    <div class="area-icon" style="background: #F97316;">⚙️</div>
+                    <div>
+                        <h3>Planta & Operaciones</h3>
+                        <span class="area-count">7 personas + 10 operarios</span>
+                    </div>
+                </div>
+                <p class="area-description">Producción, logística, calidad y mantenimiento de planta en Ramallo. Operación con dos turnos, capacidad de 820 t/día en líquidos y 150 t/día en sólidos, con estándares ISO 9001:2015.</p>
+                <div class="area-members">
+                    <div class="member-card leader-highlight" data-email="christian.insua@agrefert.com" data-phone="Int. 401">
+                        <div class="member-avatar leader" style="background: linear-gradient(135deg, #F97316 0%, #FB923C 100%);">CI</div>
+                        <div class="member-info">
+                            <div class="member-name">Christian Insua</div>
+                            <div class="member-role">Jefe de Planta</div>
+                        </div>
+                    </div>
+                    <div class="member-card" data-email="agustin.daniele@agrefert.com">
+                        <div class="member-avatar" style="background: linear-gradient(135deg, #F97316 0%, #FB923C 100%);">AD</div>
+                        <div class="member-info">
+                            <div class="member-name">Agustín Daniele</div>
+                            <div class="member-role">Analista de planta</div>
+                        </div>
+                    </div>
+                    <div class="member-card" data-email="geronimo.kukurelo@agrefert.com">
+                        <div class="member-avatar" style="background: linear-gradient(135deg, #F97316 0%, #FB923C 100%);">GK</div>
+                        <div class="member-info">
+                            <div class="member-name">Gerónimo Kukurelo</div>
+                            <div class="member-role">Analista de planta</div>
+                        </div>
+                    </div>
+                    <div class="member-card" data-email="juan.farres@agrefert.com">
+                        <div class="member-avatar" style="background: linear-gradient(135deg, #F97316 0%, #FB923C 100%);">JF</div>
+                        <div class="member-info">
+                            <div class="member-name">Juan C. Farrés</div>
+                            <div class="member-role">Supervisor</div>
+                        </div>
+                    </div>
+                    <div class="member-card" data-email="juan.maggio@agrefert.com">
+                        <div class="member-avatar" style="background: linear-gradient(135deg, #F97316 0%, #FB923C 100%);">JM</div>
+                        <div class="member-info">
+                            <div class="member-name">Juan I. Maggio</div>
+                            <div class="member-role">Supervisor</div>
+                        </div>
+                    </div>
+                    <div class="member-card" data-email="walter.duarte@agrefert.com">
+                        <div class="member-avatar" style="background: linear-gradient(135deg, #F97316 0%, #FB923C 100%);">WD</div>
+                        <div class="member-info">
+                            <div class="member-name">Walter Duarte</div>
+                            <div class="member-role">Resp. Mantenimiento</div>
+                        </div>
+                    </div>
+                    <div class="member-card" data-email="juan.lucero@agrefert.com">
+                        <div class="member-avatar" style="background: linear-gradient(135deg, #F97316 0%, #FB923C 100%);">JL</div>
+                        <div class="member-info">
+                            <div class="member-name">Juan Lucero</div>
+                            <div class="member-role">Mantenimiento</div>
+                        </div>
+                    </div>
+                    <div class="member-card" data-email="luciano.novik@agrefert.com">
+                        <div class="member-avatar" style="background: linear-gradient(135deg, #F97316 0%, #FB923C 100%);">LN</div>
+                        <div class="member-info">
+                            <div class="member-name">Luciano Novik</div>
+                            <div class="member-role">Mantenimiento</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bactools -->
+            <div class="area-column reveal stagger-4">
+                <div class="area-header" style="border-left-color: #06B6D4;">
+                    <div class="area-icon" style="background: #06B6D4;">🧬</div>
+                    <div>
+                        <h3>Bactools</h3>
+                        <span class="area-count">Bioinsumos</span>
+                    </div>
+                </div>
+                <p class="area-description">Desarrollo, producción y comercialización de bioinsumos. Unidad de negocio con planta propia, I+D con universidades y expansión a 5 países en América Latina.</p>
+                <div class="area-members">
+                    <div class="member-card leader-highlight" data-email="franco.ziraldo@agrefert.com" data-phone="Int. 501">
+                        <div class="member-avatar leader" style="background: linear-gradient(135deg, #06B6D4 0%, #0891B2 100%);">FZ</div>
+                        <div class="member-info">
+                            <div class="member-name">Franco Ziraldo</div>
+                            <div class="member-role">Comercial Bactools</div>
+                        </div>
+                    </div>
+                    <div class="member-card" data-email="walter.ramirez@agrefert.com">
+                        <div class="member-avatar" style="background: linear-gradient(135deg, #06B6D4 0%, #0891B2 100%);">WR</div>
+                        <div class="member-info">
+                            <div class="member-name">Walter Ramírez</div>
+                            <div class="member-role">RRHH & Técnico</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Operarios Section -->
+        <div class="operarios-section reveal">
+            <h3 class="operarios-title">Operarios de Planta — Ramallo</h3>
+            <div class="operarios-chips">
+                <span class="chip reveal stagger-1"><span class="chip-avatar">GC</span> Guillermo Contreras</span>
+                <span class="chip reveal stagger-2"><span class="chip-avatar">LR</span> Lucas Rodríguez</span>
+                <span class="chip reveal stagger-3"><span class="chip-avatar">DA</span> Daniel Agüero</span>
+                <span class="chip reveal stagger-4"><span class="chip-avatar">ER</span> Emanuel Reynoso</span>
+                <span class="chip reveal stagger-5"><span class="chip-avatar">AR</span> Alexis Ruiz Díaz</span>
+                <span class="chip reveal stagger-6"><span class="chip-avatar">LR</span> Lucas Rolón</span>
+                <span class="chip reveal stagger-7"><span class="chip-avatar">LG</span> Leandro Gómez</span>
+                <span class="chip reveal stagger-8"><span class="chip-avatar">CP</span> César Peralta</span>
+                <span class="chip reveal stagger-9"><span class="chip-avatar">MG</span> Mario J. Gómez</span>
+                <span class="chip reveal stagger-10"><span class="chip-avatar">FC</span> Fabián Carrizo</span>
+            </div>
+        </div>
+
+        <!-- ¿A QUIÉN LE PREGUNTO? QUICK REFERENCE -->
+        <div class="quien-pregunto reveal">
+            <h3 class="section-title">¿A quién le pregunto?</h3>
+            <div class="section-divider"></div>
+            <p class="section-subtitle" style="margin-bottom: 1.5rem;">Guía rápida para saber a quién dirigirte según el tema.</p>
+            <div class="pregunto-grid">
+                <div class="pregunto-item">
+                    <span class="pregunto-tema">Temas de producto / agronomía</span>
+                    <span class="pregunto-persona">→ Nicolás Hernández (Comercial)</span>
+                </div>
+                <div class="pregunto-item">
+                    <span class="pregunto-tema">Facturación / cobranzas / pagos</span>
+                    <span class="pregunto-persona">→ Luciana Posco (Admin)</span>
+                </div>
+                <div class="pregunto-item">
+                    <span class="pregunto-tema">Finanzas / bancos / presupuesto</span>
+                    <span class="pregunto-persona">→ Facundo Tomasella (Finanzas)</span>
+                </div>
+                <div class="pregunto-item">
+                    <span class="pregunto-tema">Planta / despachos / calidad</span>
+                    <span class="pregunto-persona">→ Christian Insua (Operaciones)</span>
+                </div>
+                <div class="pregunto-item">
+                    <span class="pregunto-tema">Bioinsumos / Bactools</span>
+                    <span class="pregunto-persona">→ Franco Ziraldo / Walter Ramírez (Bactools)</span>
+                </div>
+                <div class="pregunto-item">
+                    <span class="pregunto-tema">Sistemas / Finnegans / HubSpot</span>
+                    <span class="pregunto-persona">→ Federico Muñoz (COO)</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- ─── FOOTER ─── -->
+<footer class="footer">
+    <div class="footer-content container">
+        <div class="footer-brand">
+            <img src="img/logo_fert_white.png" alt="Agrefert" class="footer-logo">
+            <p class="footer-desc">Sitio de induccion para nuevos colaboradores de Agrefert AR SA.</p>
+        </div>
+        <div class="footer-info">
+            <p class="footer-copyright">&copy; 2026 Agrefert AR SA &mdash; Ruta Nacional 9 Km 234, Ramallo, Buenos Aires</p>
+            <p style="opacity:0.35; font-size:0.72rem; margin-top:0.5rem;">Sitio de induccion &mdash; Uso interno</p>
+        </div>
+    </div>
+</footer>
+
+<!-- ─── BACK TO TOP ─── -->
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Volver arriba">↑</button>
+
+<!-- ─── JAVASCRIPT ─── -->
+<script>
+// Theme
+function toggleTheme(){const h=document.documentElement;const n=h.getAttribute('data-theme')==='dark'?'light':'dark';h.setAttribute('data-theme',n);localStorage.setItem('agrefert-theme',n);updateToggleIcon()}
+function updateToggleIcon(){const b=document.getElementById('themeToggle');if(!b)return;b.textContent=document.documentElement.getAttribute('data-theme')==='dark'?'☀':'☾'}
+updateToggleIcon();
+// Mobile nav
+document.getElementById('hamburgerBtn')?.addEventListener('click',()=>{document.querySelector('.nav-links').classList.toggle('open');document.getElementById('hamburgerBtn').classList.toggle('active')});
+// Search
+function openSearch(){document.getElementById('searchModal').classList.add('active');document.getElementById('searchInput').focus()}
+function closeSearch(){document.getElementById('searchModal').classList.remove('active');document.getElementById('searchInput').value='';document.getElementById('searchResults').innerHTML=''}
+document.addEventListener('keydown',(e)=>{if((e.metaKey||e.ctrlKey)&&e.key==='k'){e.preventDefault();openSearch()}if(e.key==='Escape')closeSearch()});
+const searchIndex=[{title:'Mision y Vision',page:'empresa.html',section:'Mision, vision y valores'},{title:'Historia',page:'empresa.html',section:'Timeline desde 1999'},{title:'Organigrama',page:'equipo.html',section:'Estructura del equipo'},{title:'Productos',page:'productos.html',section:'Lineas de fertilizantes'},{title:'Documentacion',page:'documentacion.html',section:'Repositorio de documentos'},{title:'Operaciones',page:'operaciones.html',section:'Planta, KPIs, calendario'},{title:'Manuales',page:'manuales.html',section:'13 manuales migrados'},{title:'Manual de Ventas',page:'manuales.html#manual-ventas',section:'Proceso comercial'},{title:'Codigo de Conducta',page:'manuales.html#codigo-conducta',section:'Etica corporativa'},{title:'Job Descriptions',page:'manuales.html#job-descriptions',section:'Descripcion de puestos'}];
+document.getElementById('searchInput')?.addEventListener('input',(e)=>{const q=e.target.value.toLowerCase().trim();const r=document.getElementById('searchResults');if(!q){r.innerHTML='<div class="search-empty">Escribi para buscar...</div>';return}const m=searchIndex.filter(i=>i.title.toLowerCase().includes(q)||i.section.toLowerCase().includes(q));if(!m.length){r.innerHTML='<div class="search-empty">Sin resultados</div>';return}r.innerHTML=m.map(i=>'<a href="'+i.page+'" class="search-result-item"><div class="search-result-title">'+i.title+'</div><div class="search-result-desc">'+i.section+'</div></a>').join('')});
+// Scroll
+const observer=new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')})},{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+window.addEventListener('scroll',()=>{const p=(window.scrollY/(document.body.scrollHeight-window.innerHeight))*100;const bar=document.getElementById('scrollProgress');if(bar)bar.style.width=p+'%';const btn=document.getElementById('backToTop');if(btn)btn.classList.toggle('visible',window.scrollY>400)});
+
+// Contact expand on click - member cards
+var emailSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>';
+var phoneSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>';
+
+function buildContactPanel(card, isLeadership) {
+    var email = card.getAttribute('data-email');
+    var phone = card.getAttribute('data-phone');
+    if (!email && !phone) return null;
+    var cls = isLeadership ? 'leadership-contact' : 'member-contact';
+    var panel = document.createElement('div');
+    panel.className = cls;
+    if (email) {
+        panel.innerHTML += '<a href="mailto:' + email + '" onclick="event.stopPropagation()">' + emailSvg + email + '</a>';
+    }
+    if (phone) {
+        panel.innerHTML += '<a href="tel:' + phone.replace(/[^+\d]/g, '') + '" onclick="event.stopPropagation()">' + phoneSvg + phone + '</a>';
+    }
+    return panel;
+}
+
+// Member cards - with keyboard accessibility
+document.querySelectorAll('.member-card[data-email], .member-card[data-phone]').forEach(function(card) {
+    var panel = buildContactPanel(card, false);
+    if (panel) card.appendChild(panel);
+    card.setAttribute('role', 'button');
+    card.setAttribute('tabindex', '0');
+    card.setAttribute('aria-expanded', 'false');
+    card.setAttribute('aria-label', (card.querySelector('.member-name')?.textContent || 'Contacto') + ' — clic para ver datos de contacto');
+    function toggleCard() {
+        var wasExpanded = card.classList.contains('expanded');
+        card.closest('.area-members').querySelectorAll('.member-card.expanded').forEach(function(c) {
+            c.classList.remove('expanded');
+            c.setAttribute('aria-expanded', 'false');
+        });
+        if (!wasExpanded) {
+            card.classList.add('expanded');
+            card.setAttribute('aria-expanded', 'true');
+        }
+    }
+    card.addEventListener('click', toggleCard);
+    card.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleCard(); }
+    });
+});
+
+// Leadership cards - with keyboard accessibility
+document.querySelectorAll('.leadership-card[data-email], .leadership-card[data-phone]').forEach(function(card) {
+    var panel = buildContactPanel(card, true);
+    if (panel) card.querySelector('.leadership-content').appendChild(panel);
+    card.setAttribute('role', 'button');
+    card.setAttribute('tabindex', '0');
+    card.setAttribute('aria-expanded', 'false');
+    card.setAttribute('aria-label', (card.querySelector('.leadership-name')?.textContent || 'Contacto') + ' — clic para ver datos de contacto');
+    function toggleCard() {
+        var wasExpanded = card.classList.contains('expanded');
+        document.querySelectorAll('.leadership-card.expanded').forEach(function(c) {
+            c.classList.remove('expanded');
+            c.setAttribute('aria-expanded', 'false');
+        });
+        if (!wasExpanded) {
+            card.classList.add('expanded');
+            card.setAttribute('aria-expanded', 'true');
+        }
+    }
+    card.addEventListener('click', toggleCard);
+    card.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleCard(); }
+    });
+});
+</script>
+
+</body>
+</html>

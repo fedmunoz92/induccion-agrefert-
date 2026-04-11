@@ -1,0 +1,1737 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manuales | Agrefert Inducción</title>
+    <link rel="icon" type="image/png" href="img/logo.png">
+    <meta name="description" content="Manuales y politicas internas de Agrefert">
+    <meta name="theme-color" content="#1BB275">
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Maven+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        (function(){var t=localStorage.getItem('agrefert-theme');if(t==='dark'){document.documentElement.setAttribute('data-theme','dark')}})();
+    </script>
+    <style>
+        /* ─── MANUALS PAGE LAYOUT ─── */
+        .manuals-layout {
+            display: grid;
+            grid-template-columns: 260px 1fr;
+            gap: 3rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .manual-toc {
+            position: sticky;
+            top: 100px;
+            height: fit-content;
+            background: var(--surface-primary);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            box-shadow: var(--shadow-md);
+        }
+
+        .manual-toc h3 {
+            font-family: 'Maven Pro', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--brand-green);
+            margin: 1.5rem 0 0.75rem 0;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+        }
+
+        .manual-toc h3:first-child {
+            margin-top: 0;
+        }
+
+        .manual-toc a {
+            display: block;
+            padding: 0.5rem 0.75rem;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.875rem;
+            border-left: 3px solid transparent;
+            border-radius: 4px;
+            transition: all var(--duration-fast) var(--ease-out);
+            margin-bottom: 0.25rem;
+        }
+
+        .manual-toc a:hover {
+            color: var(--brand-green);
+            background: rgba(27, 178, 117, 0.08);
+            border-left-color: var(--brand-green);
+            padding-left: 1.25rem;
+        }
+
+        .manual-toc a.active {
+            color: var(--brand-green);
+            background: rgba(27, 178, 117, 0.12);
+            border-left-color: var(--brand-green);
+            font-weight: 600;
+            padding-left: 1.25rem;
+        }
+
+        .manual-content-area {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+
+        .manual-section {
+            padding: 2.5rem 0;
+            border-bottom: 1px solid var(--border-light);
+            scroll-margin-top: 120px;
+        }
+
+        .manual-section:last-child {
+            border-bottom: none;
+        }
+
+        .manual-section h2 {
+            font-family: 'Maven Pro', sans-serif;
+            font-size: clamp(1.6rem, 3vw, 2rem);
+            font-weight: 800;
+            color: var(--brand-green);
+            margin: 0 0 0.5rem 0;
+            padding-top: 0.5rem;
+            letter-spacing: -0.02em;
+        }
+
+        .manual-meta {
+            font-size: 0.8rem;
+            color: var(--text-tertiary);
+            margin-bottom: 1.5rem;
+            font-style: italic;
+        }
+
+        .manual-content h3 {
+            font-family: 'Maven Pro', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin: 1.75rem 0 0.75rem 0;
+            letter-spacing: -0.01em;
+        }
+
+        .manual-content h4 {
+            font-family: 'Maven Pro', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 1.25rem 0 0.5rem 0;
+        }
+
+        .manual-content p {
+            margin: 1rem 0;
+            line-height: 1.7;
+            color: var(--text-primary);
+        }
+
+        .manual-content ul,
+        .manual-content ol {
+            margin: 1rem 0;
+            padding-left: 2rem;
+            line-height: 1.8;
+        }
+
+        .manual-content li {
+            margin: 0.5rem 0;
+            color: var(--text-primary);
+        }
+
+        .manual-content ul li {
+            list-style: none;
+            position: relative;
+            padding-left: 1.25rem;
+        }
+
+        .manual-content ul li:before {
+            content: "●";
+            color: var(--brand-green);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        .manual-content table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            background: var(--surface-primary);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-light);
+        }
+
+        .manual-content table th {
+            background: linear-gradient(135deg, var(--brand-green) 0%, var(--brand-cyan) 100%);
+            color: white;
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+            font-family: 'Maven Pro', sans-serif;
+            font-size: 0.9rem;
+        }
+
+        .manual-content table td {
+            padding: 0.875rem 1rem;
+            border-bottom: 1px solid var(--border-light);
+            font-size: 0.95rem;
+        }
+
+        .manual-content table tbody tr:hover {
+            background: rgba(27, 178, 117, 0.05);
+        }
+
+        .manual-content table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .value-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .value-item {
+            background: var(--surface-primary);
+            padding: 1.25rem;
+            border-radius: var(--radius-lg);
+            border-left: 4px solid var(--brand-green);
+            border: 1px solid var(--border-light);
+            border-left: 4px solid var(--brand-green);
+        }
+
+        .value-item strong {
+            color: var(--brand-green);
+            font-family: 'Maven Pro', sans-serif;
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 1rem;
+        }
+
+        .value-item p {
+            font-size: 0.95rem;
+            margin: 0;
+            color: var(--text-secondary);
+        }
+
+        .highlight-box {
+            background: rgba(27, 178, 117, 0.08);
+            border-left: 4px solid var(--brand-green);
+            padding: 1.5rem;
+            border-radius: var(--radius-lg);
+            margin: 1.75rem 0;
+            border: 1px solid rgba(27, 178, 117, 0.2);
+        }
+
+        .highlight-box strong {
+            color: var(--brand-green);
+            font-family: 'Maven Pro', sans-serif;
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 1.05rem;
+        }
+
+        .toc-toggle {
+            display: none;
+            width: 100%;
+            background: var(--brand-green);
+            color: white;
+            border: none;
+            padding: 0.875rem 1rem;
+            border-radius: var(--radius-lg);
+            font-family: 'Maven Pro', sans-serif;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            margin-bottom: 1.5rem;
+            transition: all var(--duration-fast) var(--ease-out);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .toc-toggle:hover {
+            background: var(--brand-cyan);
+            box-shadow: var(--shadow-md);
+        }
+
+        .toc-toggle.active {
+            background: var(--brand-cyan);
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity var(--duration-slow) var(--ease-spring),
+                        transform var(--duration-slow) var(--ease-spring);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ─── PAGE HEADER ─── */
+        .page-header {
+            padding-top: 80px;
+            padding-bottom: 2rem;
+            background: linear-gradient(135deg, rgba(27,178,117,0.08) 0%, rgba(0,191,227,0.04) 100%);
+        }
+
+        .page-header .container {
+            padding-top: 1.5rem;
+        }
+
+        .page-breadcrumb {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.75rem;
+        }
+
+        .page-breadcrumb a {
+            color: var(--brand-green);
+            text-decoration: none;
+        }
+
+        .page-header h1 {
+            font-size: clamp(2rem, 3vw, 2.5rem);
+            font-weight: 900;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.02em;
+        }
+
+        .page-header p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        /* ─── SCROLL PROGRESS ─── */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--brand-green), var(--brand-cyan), var(--brand-orange));
+            z-index: 1000;
+            width: 0%;
+            transition: width 0.1s linear;
+        }
+
+        /* ─── DARK MODE OVERRIDES ─── */
+        [data-theme="dark"] .page-header {
+            background: linear-gradient(135deg, rgba(27,178,117,0.06) 0%, rgba(0,191,227,0.03) 100%);
+        }
+
+        [data-theme="dark"] .manual-toc {
+            background: var(--surface-primary);
+            border-color: var(--border-light);
+        }
+
+        [data-theme="dark"] .manual-content table {
+            background: var(--surface-primary);
+            border-color: var(--border-light);
+        }
+
+        [data-theme="dark"] .manual-content table td {
+            border-bottom-color: var(--border-light);
+        }
+
+        [data-theme="dark"] .manual-content table tbody tr:hover {
+            background: rgba(27, 178, 117, 0.06);
+        }
+
+        [data-theme="dark"] .value-item {
+            background: var(--surface-primary);
+            border-color: var(--border-light);
+        }
+
+        [data-theme="dark"] .highlight-box {
+            background: rgba(27, 178, 117, 0.08);
+            border-color: rgba(27, 178, 117, 0.25);
+        }
+
+        [data-theme="dark"] .manual-section {
+            border-bottom-color: var(--border-light);
+        }
+
+        [data-theme="dark"] .toc-toggle {
+            background: var(--brand-green);
+        }
+
+        /* ─── RESPONSIVE ─── */
+        @media (max-width: 1024px) {
+            .manuals-layout {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+                padding: 1.5rem;
+            }
+
+            .manual-toc {
+                position: static;
+                max-height: 500px;
+                overflow-y: auto;
+            }
+
+            .manual-toc.collapsed {
+                max-height: 0;
+                overflow: hidden;
+                padding: 0;
+                background: transparent;
+                box-shadow: none;
+                border: none;
+            }
+
+            .toc-toggle {
+                display: block;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .page-header {
+                padding-top: 80px;
+                padding-bottom: 1.5rem;
+            }
+
+            .page-header h1 {
+                font-size: 1.75rem;
+            }
+
+            .manuals-layout {
+                padding: 1rem;
+                gap: 1.5rem;
+            }
+
+            .manual-section {
+                padding: 1.5rem 0;
+            }
+
+            .manual-section h2 {
+                font-size: 1.4rem;
+            }
+
+            .manual-content h3 {
+                font-size: 1.1rem;
+                margin: 1.5rem 0 0.5rem 0;
+            }
+
+            .manual-content table {
+                font-size: 0.9rem;
+            }
+
+            .manual-content table th,
+            .manual-content table td {
+                padding: 0.75rem 0.5rem;
+            }
+
+            .value-list {
+                grid-template-columns: 1fr;
+                gap: 0.75rem;
+            }
+        }
+
+        /* ─── MANUAL UPDATE NOTE ─── */
+        .manual-update-note {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1rem 1.25rem;
+            background: rgba(27, 178, 117, 0.08);
+            border: 1px solid rgba(27, 178, 117, 0.2);
+            border-radius: var(--radius-md);
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+        }
+
+        .manual-update-note svg {
+            color: var(--brand-green);
+            flex-shrink: 0;
+        }
+
+        .manual-update-note strong {
+            color: var(--brand-green);
+            font-weight: 600;
+        }
+
+        [data-theme="dark"] .manual-update-note {
+            background: rgba(27, 178, 117, 0.1);
+            border-color: rgba(27, 178, 117, 0.25);
+        }
+
+        /* ─── BACK TO TOP BUTTON ─── */
+        .back-to-top {
+            position: fixed;
+            bottom: -60px;
+            right: 2rem;
+            width: 48px;
+            height: 48px;
+            background: var(--brand-green);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(27, 178, 117, 0.3);
+            transition: all var(--duration-base) var(--ease-out);
+            z-index: 99;
+        }
+
+        .back-to-top:hover {
+            background: var(--brand-cyan);
+            box-shadow: 0 8px 24px rgba(27, 178, 117, 0.4);
+            transform: translateY(-3px);
+        }
+
+        .back-to-top.visible {
+            bottom: 2rem;
+        }
+
+        [data-theme="dark"] .back-to-top {
+            box-shadow: 0 4px 12px rgba(27, 178, 117, 0.25);
+        }
+
+        [data-theme="dark"] .back-to-top:hover {
+            box-shadow: 0 8px 24px rgba(27, 178, 117, 0.35);
+        }
+
+        @media (max-width: 768px) {
+            .back-to-top {
+                width: 44px;
+                height: 44px;
+                right: 1rem;
+                font-size: 1.25rem;
+            }
+
+            .back-to-top.visible {
+                bottom: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ─── SCROLL PROGRESS ─── -->
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<!-- ─── NAVIGATION ─── -->
+<nav class="topnav" id="topnav">
+    <div class="topnav-inner">
+        <a href="index.html" class="logo"><img src="img/logo.png" alt="Agrefert" class="logo-light"><img src="img/logo_white.png" alt="Agrefert" class="logo-dark"></a>
+        <div class="nav-links">
+            <a href="empresa.html">La Empresa</a>
+            <a href="equipo.html">Equipo</a>
+            <a href="productos.html">Productos</a>
+            <a href="documentacion.html">Documentación</a>
+            <a href="operaciones.html">Operaciones</a>
+            <a href="manuales.html" class="current">Manuales</a>
+        </div>
+        <div class="nav-actions">
+            <button class="search-trigger" onclick="openSearch()" aria-label="Buscar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg><span class="search-shortcut">⌘K</span></button>
+            <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" aria-label="Cambiar tema">☾</button>
+            <button class="hamburger" id="hamburgerBtn" aria-label="Menu"><span></span><span></span><span></span></button>
+        </div>
+    </div>
+</nav>
+
+<!-- ─── SEARCH MODAL ─── -->
+<div class="search-modal" id="searchModal">
+    <div class="search-overlay" onclick="closeSearch()"></div>
+    <div class="search-container">
+        <div class="search-input-wrap">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+            </svg>
+            <input type="text" id="searchInput" placeholder="Buscar en toda la induccion..." autocomplete="off">
+            <kbd>ESC</kbd>
+        </div>
+        <div class="search-results" id="searchResults">
+            <div class="search-empty">Escribi para buscar en todas las secciones...</div>
+        </div>
+    </div>
+</div>
+
+<!-- ─── PAGE HEADER ─── -->
+<div class="page-header">
+    <div class="container">
+        <div class="page-breadcrumb">
+            <a href="index.html">Inicio</a> / Manuales
+        </div>
+        <h1>Manuales Agrefert</h1>
+        <p>Todos los manuales, protocolos y políticas de la empresa</p>
+    </div>
+</div>
+
+<!-- ─── MAIN LAYOUT ─── -->
+<div class="manuals-layout">
+    <!-- ─── TABLE OF CONTENTS SIDEBAR ─── -->
+    <aside class="manual-toc" id="tocSidebar">
+        <button class="toc-toggle" id="tocToggle">📑 Mostrar Índice</button>
+
+        <h3>Dirección / General</h3>
+        <a href="#intro-general" data-section="intro-general">Introducción General</a>
+        <a href="#codigo-conducta" data-section="codigo-conducta">Código de Conducta</a>
+        <a href="#manual-marca" data-section="manual-marca">Manual de Marca</a>
+
+        <h3>Recursos Humanos</h3>
+        <a href="#job-descriptions" data-section="job-descriptions">Job Descriptions</a>
+        <a href="#contrato-vehiculos" data-section="contrato-vehiculos">Vehículos Corporativos</a>
+
+        <h3>Comercial / Ventas</h3>
+        <a href="#manual-ventas" data-section="manual-ventas">Manual General de Ventas</a>
+        <a href="#client-journey" data-section="client-journey">Client Journey</a>
+        <a href="#segmentacion-zonal" data-section="segmentacion-zonal">Segmentación Zonal</a>
+        <a href="#protocolo-distribuidores" data-section="protocolo-distribuidores">Protocolo Distribuidores</a>
+
+        <h3>Administración / Finanzas</h3>
+        <a href="#politica-compras" data-section="politica-compras">Política de Compras</a>
+
+        <h3>Operaciones / Planta</h3>
+        <a href="#protocolo-monoproducto" data-section="protocolo-monoproducto">Protocolo Monoproducto</a>
+        <a href="#protocolo-muestra" data-section="protocolo-muestra">Protocolo Extracción Muestra</a>
+    </aside>
+
+    <!-- ─── MANUAL CONTENT ─── -->
+    <main class="manual-content-area">
+        <!-- ─── LAST UPDATE NOTE ─── -->
+        <div class="manual-update-note">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+            <span>Última actualización: <strong>Abril 2026</strong></span>
+        </div>
+
+            <!-- 1. INTRODUCCIÓN GENERAL AGREFERT -->
+            <section class="manual-section reveal" id="intro-general">
+                <h2>Introducción General Agrefert</h2>
+                <div class="manual-meta">Migrado al sitio |Última actualización: junio 24, 2022</div>
+                <div class="manual-content">
+                    <h3>Nuestra Misión</h3>
+                    <p>Contribuir a la producción de alimentos de forma responsable y eficiente, apoyando a nuestros clientes con productos y servicios de alta calidad.</p>
+
+                    <div class="value-list">
+                        <div class="value-item">
+                            <strong>Honestidad</strong>
+                            <p>Transparencia en todas nuestras acciones y comunicaciones</p>
+                        </div>
+                        <div class="value-item">
+                            <strong>Progreso Constante</strong>
+                            <p>Mejora continua en procesos y productos</p>
+                        </div>
+                        <div class="value-item">
+                            <strong>Creatividad</strong>
+                            <p>Innovación en soluciones para nuestros clientes</p>
+                        </div>
+                        <div class="value-item">
+                            <strong>Responsabilidad</strong>
+                            <p>Compromiso con el ambiente y la sociedad</p>
+                        </div>
+                        <div class="value-item">
+                            <strong>Innovación</strong>
+                            <p>Desarrollo de nuevas tecnologías y productos</p>
+                        </div>
+                        <div class="value-item">
+                            <strong>Transparencia y Compromiso</strong>
+                            <p>Claridad en nuestras operaciones</p>
+                        </div>
+                        <div class="value-item">
+                            <strong>Resiliencia</strong>
+                            <p>Capacidad de adaptación ante desafíos</p>
+                        </div>
+                    </div>
+
+                    <h3>Concepto de Marca: "El Protector"</h3>
+                    <p><strong>Somos campo igual que vos...</strong></p>
+                    <p>Agrefert es sinónimo de confianza, calidad y compromiso con el agro argentino. Nuestro concepto de marca refleja nuestra posición como aliado protector del productor agrícola.</p>
+
+                    <h3>Presencia Digital</h3>
+                    <ul>
+                        <li><a href="https://www.agrefert.com.ar" target="_blank">Sitio Web</a></li>
+                        <li><a href="https://www.linkedin.com/company/agrefert/" target="_blank">LinkedIn</a></li>
+                        <li><a href="https://www.instagram.com/agrefert/" target="_blank">Instagram</a></li>
+                        <li><a href="https://www.twitter.com/agrefert/" target="_blank">Twitter</a></li>
+                        <li><a href="https://www.facebook.com/agrefert/" target="_blank">Facebook</a></li>
+                    </ul>
+
+                    <h3>Introducción a la Agricultura</h3>
+                    <p>La agricultura argentina se divide en dos grandes ciclos de cosecha:</p>
+
+                    <h4>Cosecha Fina</h4>
+                    <ul>
+                        <li>Trigo</li>
+                        <li>Cebada</li>
+                    </ul>
+
+                    <h4>Cosecha Gruesa</h4>
+                    <ul>
+                        <li>Soja</li>
+                        <li>Maíz</li>
+                        <li>Sorgo</li>
+                        <li>Girasol</li>
+                    </ul>
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Cosecha</th>
+                                <th>Siembra</th>
+                                <th>Emergencia</th>
+                                <th>Aplicación Fertilizante</th>
+                                <th>Cosecha</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Fina (Trigo)</strong></td>
+                                <td>Abril-Mayo</td>
+                                <td>Mayo-Junio</td>
+                                <td>Junio-Agosto</td>
+                                <td>Noviembre-Diciembre</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Gruesa (Soja/Maíz)</strong></td>
+                                <td>Octubre-Noviembre</td>
+                                <td>Noviembre-Diciembre</td>
+                                <td>Diciembre-Enero</td>
+                                <td>Abril-Mayo</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h3>Introducción a Fertilizantes</h3>
+                    <p>Los fertilizantes proporcionan nutrientes esenciales para el crecimiento de las plantas. Los principales elementos son:</p>
+
+                    <h4>Macronutrientes</h4>
+                    <ul>
+                        <li><strong>N (Nitrógeno):</strong> Crecimiento vegetativo</li>
+                        <li><strong>P (Fósforo):</strong> Desarrollo de raíces y energía</li>
+                        <li><strong>K (Potasio):</strong> Resistencia y calidad</li>
+                    </ul>
+
+                    <h4>Micronutrientes</h4>
+                    <ul>
+                        <li>Zinc (Zn)</li>
+                        <li>Cobre (Cu)</li>
+                        <li>Boro (B)</li>
+                        <li>Calcio (Ca)</li>
+                        <li>Azufre (S)</li>
+                    </ul>
+
+                    <p>La concentración de nutrientes se expresa típicamente como <strong>N-P-K</strong> (Nitrógeno-Fósforo-Potasio).</p>
+
+                    <h3>Paleta de Productos Agrefert</h3>
+
+                    <h4>Línea Zurko</h4>
+                    <ul>
+                        <li><strong>Zurko NS:</strong> Fertilizante líquido, N27-S3, sin volatilización, pH 6.6-6.7</li>
+                        <li><strong>Zurko MAX Zn:</strong> Con quelato de zinc, ideal para deficiencias micronutrientes</li>
+                    </ul>
+
+                    <h4>Línea ANSCA</h4>
+                    <ul>
+                        <li><strong>ANSCA N28-S4-Ca5:</strong> Fertilizante sólido, sin urea, con calcio</li>
+                    </ul>
+
+                    <h4>Línea ANSUL</h4>
+                    <ul>
+                        <li><strong>ANSUL N30-S8:</strong> Para fertirrigación, alta concentración de nitrógeno</li>
+                    </ul>
+
+                    <h4>Línea Chacarero</h4>
+                    <ul>
+                        <li><strong>Mezcla Química 8-40-0-5:</strong> Para aplicación directa de alta concentración de fósforo</li>
+                    </ul>
+
+                    <h4>Línea Commodities</h4>
+                    <p>Productos básicos de fertilizante granulado para mercado masivo.</p>
+
+                    <h3>Segmentación de Clientes</h3>
+
+                    <h4>Por Geolocalización (5 Zonas)</h4>
+                    <ul>
+                        <li><strong>NOA:</strong> Noroeste Argentino (Salta, Jujuy, Catamarca)</li>
+                        <li><strong>Litoral:</strong> Corrientes, Misiones, Entre Ríos</li>
+                        <li><strong>Córdoba:</strong> Provincia de Córdoba</li>
+                        <li><strong>Cuyo:</strong> Mendoza, San Juan, San Luis</li>
+                        <li><strong>Núcleo:</strong> Buenos Aires, La Pampa, centro productivo</li>
+                        <li><strong>Sudeste:</strong> Sur de Buenos Aires</li>
+                    </ul>
+
+                    <h4>Por Tamaño</h4>
+                    <ul>
+                        <li><strong>Cuenta Nacional:</strong> Clientes de escala nacional</li>
+                        <li><strong>Distribuidor Gold:</strong> Distribuidores con alta performance</li>
+                        <li><strong>Distribuidor:</strong> Distribuidores regulares</li>
+                        <li><strong>Productor Gold:</strong> Productores grandes con volúmenes significativos</li>
+                        <li><strong>Productor:</strong> Productores medianos y pequeños</li>
+                    </ul>
+
+                    <h4>Por Importancia Estratégica (Key Accounts)</h4>
+                    <ul>
+                        <li>Criterios: volumen, regularidad, potencial de crecimiento, relevancia geográfica</li>
+                    </ul>
+
+                    <h3>Etapas de Negocio</h3>
+                    <p><strong>Flujo:</strong> Prospecto → Cliente</p>
+                    <ul>
+                        <li><strong>Prospecto:</strong> Potencial cliente identificado, no ha realizado compra</li>
+                        <li><strong>Cliente:</strong> Ha realizado al menos una compra exitosa</li>
+                    </ul>
+
+                    <h3>Formas de Cobro</h3>
+                    <ul>
+                        <li><strong>Contado:</strong> Pago al momento de la compra</li>
+                        <li><strong>Financiado:</strong> Cuotas con condiciones comerciales</li>
+                        <li><strong>Canje:</strong> Cambio por otros productos/servicios</li>
+                        <li><strong>Tarjetas Agro:</strong> Financiación a través de tarjetas especializadas</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- 2. CÓDIGO DE CONDUCTA -->
+            <section class="manual-section reveal" id="codigo-conducta">
+                <h2>Código de Conducta Agrefert</h2>
+                <div class="manual-meta">Migrado al sitio |Última actualización: mayo 26, 2022</div>
+                <div class="manual-content">
+                    <h3>Misión y Valores</h3>
+                    <p>Agrefert está comprometida con los más altos estándares éticos y de responsabilidad social. Este código establece las expectativas para todos nuestros colaboradores y socios comerciales.</p>
+
+                    <h3>Expectativas para Socios de Negocio</h3>
+                    <p>Esperamos que nuestros proveedores, distribuidores y otros socios comerciales cumplan con estos mismos principios éticos y legales.</p>
+
+                    <h3>1. Respeto por las Personas</h3>
+                    <ul>
+                        <li><strong>Ambiente de Trabajo Seguro:</strong> Garantizar condiciones seguras e inclusivas</li>
+                        <li><strong>No Discriminación:</strong> Igualdad de oportunidades sin importar origen, género, religión, edad</li>
+                        <li><strong>Prohibición de Trabajo Infantil:</strong> No permitimos empleo de menores de edad bajo ninguna circunstancia</li>
+                        <li><strong>Libertad de Asociación:</strong> Respetamos el derecho de los trabajadores a organizarse</li>
+                        <li><strong>Trato Digno:</strong> Respeto mutuo en todas las interacciones</li>
+                    </ul>
+
+                    <h3>2. Protección del Medioambiente</h3>
+                    <ul>
+                        <li>Cumplimiento de regulaciones ambientales locales e internacionales</li>
+                        <li>Minimización de emisiones y residuos</li>
+                        <li>Uso responsable de recursos naturales</li>
+                        <li>Participación activa en iniciativas de sustentabilidad</li>
+                    </ul>
+
+                    <h3>3. Ética e Integridad</h3>
+
+                    <h4>Anti-Corrupción y Soborno</h4>
+                    <ul>
+                        <li>Prohibición absoluta de sobornos, comisiones ilegales o favores indebidos</li>
+                        <li>Cumplimiento con leyes anti-corrupción internacionales</li>
+                    </ul>
+
+                    <h4>Anti-Lavado de Dinero</h4>
+                    <ul>
+                        <li>Verificación de fuentes de fondos</li>
+                        <li>Reporte de transacciones sospechosas</li>
+                    </ul>
+
+                    <h4>Regalos y Entretenimiento</h4>
+                    <ul>
+                        <li>Regalos permitidos: máximo USD 75 en valor</li>
+                        <li>No se permiten regalos en efectivo</li>
+                        <li>Debe existir propósito comercial legítimo</li>
+                    </ul>
+
+                    <h4>Competencia Justa</h4>
+                    <ul>
+                        <li>Prácticas comerciales honestas</li>
+                        <li>Prohibición de monopolios abusivos</li>
+                        <li>Respeto a derechos intelectuales de terceros</li>
+                    </ul>
+
+                    <h4>Información Confidencial</h4>
+                    <ul>
+                        <li>Protección de secretos comerciales</li>
+                        <li>Acceso restringido a información sensible</li>
+                        <li>Obligación de confidencialidad durante y después del empleo</li>
+                    </ul>
+
+                    <h4>Conflictos de Interés</h4>
+                    <ul>
+                        <li>Disclosure obligatorio de conflictos potenciales</li>
+                        <li>Recusarse de decisiones donde existe conflicto</li>
+                        <li>No buscar beneficios personales que comprometan a Agrefert</li>
+                    </ul>
+
+                    <h3>4. Uso Indebido de Productos</h3>
+                    <ul>
+                        <li>Nuestros productos deben utilizarse únicamente para sus fines autorizados</li>
+                        <li>Prohibición de uso en actividades ilegales o peligrosas</li>
+                        <li>Cumplimiento con regulaciones de uso agrícola</li>
+                    </ul>
+
+                    <div class="highlight-box">
+                        <strong>Reportar Violaciones</strong>
+                        <p>Si tienes conocimiento de una violación a este código, reporta a:</p>
+                        <p><strong>operaciones@agrefert.com</strong></p>
+                        <p>Los reportes serán investigados con confidencialidad y sin represalias.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. MANUAL DE MARCA -->
+            <section class="manual-section reveal" id="manual-marca">
+                <h2>Manual de Marca</h2>
+                <div class="manual-meta">Migrado al sitio |Última actualización: julio 18, 2022</div>
+                <div class="manual-content">
+                    <h3>Concepto de Marca: "El Protector"</h3>
+                    <p>Nuestro concepto central es la protección y el apoyo al productor agrícola. Agrefert se posiciona como un aliado que entiende los desafíos del campo argentino y proporciona soluciones confiables.</p>
+
+                    <h3>Línea de Marca</h3>
+                    <p><strong>"Somos campo igual que vos..."</strong></p>
+                    <p>Esta frase encapsula nuestra identidad: no somos una empresa ajena al sector agrícola, sino parte del mismo. Compartimos los valores, desafíos y compromiso de nuestros clientes.</p>
+
+                    <h3>Mensajería Clave</h3>
+                    <ul>
+                        <li>Aliado confiable del productor argentino</li>
+                        <li>Productos de calidad comprobada</li>
+                        <li>Innovación permanente</li>
+                        <li>Compromiso con la sustentabilidad</li>
+                        <li>Servicio personalizado y cercano</li>
+                    </ul>
+
+                    <h3>Paleta de Colores</h3>
+                    <ul>
+                        <li><strong>Verde Agrefert (#1BB275):</strong> Renovación, crecimiento, naturaleza</li>
+                        <li><strong>Cyan (#00BFE3):</strong> Innovación, confianza, tecnología</li>
+                        <li><strong>Gris Oscuro (#212121):</strong> Solidez, profesionalismo</li>
+                        <li><strong>Naranja (#FF9239):</strong> Energía, dinamismo (uso secundario)</li>
+                    </ul>
+
+                    <h3>Tipografía</h3>
+                    <p><strong>Maven Pro:</strong> Fuente principal para títulos y elementos destacados. Transmite modernidad, claridad y profesionalismo.</p>
+                    <p><strong>Inter:</strong> Fuente secundaria para cuerpo de texto. Garantiza legibilidad en todos los tamaños.</p>
+
+                    <h3>Aplicaciones de Marca</h3>
+                    <ul>
+                        <li>Logotipos: en color, blanco y gris según contexto</li>
+                        <li>Papelería corporativa: cartas, tarjetas, sobre</li>
+                        <li>Comunicación digital: website, redes sociales, email</li>
+                        <li>Materiales de marketing: folletos, publicidades, eventos</li>
+                        <li>Uniformes y equipo corporativo</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Sección de Sueldos removida — información confidencial disponible via RRHH -->
+
+            <!-- 5. CONTRATO DE VEHÍCULOS CORPORATIVOS -->
+            <section class="manual-section reveal" id="contrato-vehiculos">
+                <h2>Contrato de Uso de Vehículos Corporativos</h2>
+                <div class="manual-meta">Migrado al sitio |Última actualización: diciembre 23, 2024</div>
+                <div class="manual-content">
+                    <h3>Introducción</h3>
+                    <p>Los vehículos corporativos son patrimonio de la empresa. Todos los usuarios deben cumplir con las normas de mantenimiento, presentación y uso establecidas en este contrato.</p>
+
+                    <h3>1. Cronograma de Mantenimiento</h3>
+                    <p>El mantenimiento preventivo es obligatorio según los siguientes intervalos:</p>
+
+                    <h4>Cada 10,000 km</h4>
+                    <ul>
+                        <li>Cambio de aceite y filtro</li>
+                        <li>Inspección de frenos</li>
+                        <li>Revisión de presión de neumáticos</li>
+                    </ul>
+
+                    <h4>Cada 30,000 km</h4>
+                    <ul>
+                        <li>Cambio de filtro de aire</li>
+                        <li>Inspección de suspensión</li>
+                        <li>Revisión de sistema de dirección</li>
+                    </ul>
+
+                    <h4>Cada 60,000 km</h4>
+                    <ul>
+                        <li>Cambio de filtro de aire acondicionado</li>
+                        <li>Revisión de emisiones</li>
+                        <li>Inspección de sistema eléctrico</li>
+                    </ul>
+
+                    <h3>2. Limpieza y Presentación</h3>
+                    <ul>
+                        <li>El vehículo debe mantenerse limpio internamente</li>
+                        <li>Limpieza exterior semanal recomendada</li>
+                        <li>Prohibido llevar alimentos o bebidas dentro del vehículo</li>
+                        <li>Fumar está permitido solo con ventilación adecuada</li>
+                    </ul>
+
+                    <h3>3. Distribución de Costos</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Concepto</th>
+                                <th>Cubierto por</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Combustible</td>
+                                <td>Agrefert</td>
+                            </tr>
+                            <tr>
+                                <td>Mantenimiento regular</td>
+                                <td>Agrefert</td>
+                            </tr>
+                            <tr>
+                                <td>Seguro</td>
+                                <td>Agrefert</td>
+                            </tr>
+                            <tr>
+                                <td>Multas de tránsito</td>
+                                <td>Empleado</td>
+                            </tr>
+                            <tr>
+                                <td>Daños por negligencia</td>
+                                <td>Empleado</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h3>4. Normas de Uso</h3>
+                    <ul>
+                        <li><strong>Uso Exclusivamente Comercial:</strong> El vehículo está destinado únicamente para actividades laborales</li>
+                        <li><strong>Prohibición de Uso Personal:</strong> No se permite uso personal, doméstico o para fines privados</li>
+                        <li><strong>Responsabilidad del Conductor:</strong> El usuario es responsable de infracciones de tránsito cometidas mientras conduce</li>
+                        <li><strong>Licencia Vigente:</strong> Debe mantenerse licencia de conducir válida y al día</li>
+                        <li><strong>Reporte de Daños:</strong> Reportar inmediatamente cualquier daño o accidente al área correspondiente</li>
+                    </ul>
+
+                    <h3>5. Disposiciones Finales</h3>
+                    <ul>
+                        <li>El incumplimiento de estas normas puede resultar en sanciones disciplinarias</li>
+                        <li>La empresa se reserva el derecho de auditar el uso del vehículo</li>
+                        <li>En caso de separación laboral, el vehículo debe devolverse en perfecto estado</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- 6. MANUAL GENERAL DE VENTAS -->
+            <section class="manual-section reveal" id="manual-ventas">
+                <h2>Manual General de Ventas</h2>
+                <div class="manual-meta">Migrado al sitio |Última actualización: junio 24, 2022</div>
+                <div class="manual-content">
+                    <h3>Introducción</h3>
+                    <p>Este manual proporciona una guía completa para el equipo comercial de Agrefert, incluyendo conceptos de productos, segmentación de clientes, etapas de negocio y formas de cobro.</p>
+
+                    <h3>Productos Agrefert</h3>
+                    <p>Nuestro portafolio abarca cuatro líneas principales de fertilizantes:</p>
+
+                    <h4>Commodities</h4>
+                    <p>Productos básicos de fertilizante granulado para el mercado masivo. Opción económica para productores con presupuesto limitado.</p>
+
+                    <h4>Zurko</h4>
+                    <p>Línea de fertilizantes líquidos de alta concentración, incluyendo variantes con micronutrientes. Ideal para fertirrigación y aplicación foliar.</p>
+
+                    <h4>Chacarero</h4>
+                    <p>Mezclas químicas especializadas formuladas para cultivos específicos y condiciones regionales.</p>
+
+                    <h4>Zafiro (Descontinuado)</h4>
+                    <p>Esta línea ya no se comercializa. Dirigir clientes a alternativas Zurko o Chacarero.</p>
+
+                    <h3>Nutrientes y Características</h3>
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Producto</th>
+                                <th>Concentración</th>
+                                <th>Tipo</th>
+                                <th>Aplicación</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Zurko NS</td>
+                                <td>N27-S3</td>
+                                <td>Líquido</td>
+                                <td>General, sin volatilización</td>
+                            </tr>
+                            <tr>
+                                <td>Zurko MAX Zn</td>
+                                <td>Con quelato Zn</td>
+                                <td>Líquido</td>
+                                <td>Deficiencias de micronutrientes</td>
+                            </tr>
+                            <tr>
+                                <td>ANSCA</td>
+                                <td>N28-S4-Ca5</td>
+                                <td>Sólido</td>
+                                <td>Sin urea, con calcio</td>
+                            </tr>
+                            <tr>
+                                <td>ANSUL</td>
+                                <td>N30-S8</td>
+                                <td>Líquido</td>
+                                <td>Fertirrigación</td>
+                            </tr>
+                            <tr>
+                                <td>Mezcla Chacarero</td>
+                                <td>8-40-0-5</td>
+                                <td>Sólido</td>
+                                <td>Alta concentración de fósforo</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h3>Segmentación de Clientes</h3>
+
+                    <h4>Por Tamaño y Tipo</h4>
+                    <ul>
+                        <li><strong>Cuenta Nacional:</strong> Clientes con presencia en múltiples zonas, volúmenes significativos</li>
+                        <li><strong>Distribuidor Gold:</strong> Distribuidores con excelente performance, historial de pagos impeccable</li>
+                        <li><strong>Distribuidor Regular:</strong> Distribuidores de volumen estándar</li>
+                        <li><strong>Productor Gold:</strong> Productores grandes con compras consistentes y volúmenes altos</li>
+                        <li><strong>Productor:</strong> Productores medianos y pequeños</li>
+                    </ul>
+
+                    <h4>Por Geolocalización</h4>
+                    <ul>
+                        <li><strong>NOA:</strong> Noroeste Argentino</li>
+                        <li><strong>Centro:</strong> Córdoba, Santa Fe, Entre Ríos</li>
+                        <li><strong>Núcleo:</strong> Buenos Aires y La Pampa (mayor volumen)</li>
+                        <li><strong>Cuyo:</strong> Mendoza, San Juan</li>
+                        <li><strong>Sur:</strong> Rio Negro, Neuquén</li>
+                    </ul>
+
+                    <h3>Etapas de Negocio</h3>
+                    <p><strong>Flujo de comprador:</strong> Prospecto → Contacto → Calificado → Negociación → Cliente</p>
+
+                    <ul>
+                        <li><strong>Prospecto:</strong> Lead identificado, sin contacto aún</li>
+                        <li><strong>Contacto:</strong> Primer contacto realizado</li>
+                        <li><strong>Calificado:</strong> Necesidad confirmada y presupuesto identificado</li>
+                        <li><strong>Negociación:</strong> Propuesta comercial enviada</li>
+                        <li><strong>Cliente:</strong> Pedido confirmado</li>
+                    </ul>
+
+                    <h3>Formas de Cobro Disponibles</h3>
+                    <ul>
+                        <li><strong>Contado:</strong> Pago inmediato, sin financiación</li>
+                        <li><strong>Financiado:</strong> Hasta 30 días según acuerdo</li>
+                        <li><strong>Canje:</strong> Permuta con otros productos</li>
+                        <li><strong>Tarjetas Agro:</strong> Tarjetas especializadas para el sector agrícola</li>
+                        <li><strong>Compensación:</strong> Contra facturas de compra anterior</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- 7. CLIENT JOURNEY -->
+            <section class="manual-section reveal" id="client-journey">
+                <h2>Client Journey</h2>
+                <div class="manual-meta">Migrado al sitio |Última actualización: abril 15, 2023</div>
+                <div class="manual-content">
+                    <h3>Etapas del Viaje del Cliente</h3>
+                    <p>El journey del cliente en Agrefert se divide en cuatro fases principales:</p>
+
+                    <h3>Fase 1: Awareness (Conciencia)</h3>
+                    <p>El cliente potencial se entera de Agrefert a través de diferentes canales: recomendaciones, publicidad, ferias agrícolas, redes sociales.</p>
+                    <ul>
+                        <li>Touchpoints: Website, redes sociales, material impreso, eventos</li>
+                        <li>Objetivo: Generar interés inicial</li>
+                        <li>KPI: Número de visitas, mentions, leads generados</li>
+                    </ul>
+
+                    <h3>Fase 2: Consideration (Consideración)</h3>
+                    <p>El cliente investiga, compara productos y proveedores. Busca información sobre nuestros productos y beneficios.</p>
+                    <ul>
+                        <li>Touchpoints: Email, demostraciones de producto, consultores técnicos</li>
+                        <li>Objetivo: Diferenciación vs competencia</li>
+                        <li>KPI: Email opens, descarga de materiales, consultas técnicas</li>
+                    </ul>
+
+                    <h3>Fase 3: Purchase (Compra)</h3>
+                    <p>El cliente realiza su primer pedido. Facilitar el proceso de compra es crítico.</p>
+                    <ul>
+                        <li>Touchpoints: Proceso de compra en línea o directo, facturación</li>
+                        <li>Objetivo: Conversión y satisfacción inmediata</li>
+                        <li>KPI: Conversión, ticket promedio, tiempo de entrega</li>
+                    </ul>
+
+                    <h3>Fase 4: Retention & Advocacy (Retención y Recomendación)</h3>
+                    <p>Post-venta, seguimiento y construcción de relación a largo plazo. El objetivo es que el cliente repita la compra y nos recomiende.</p>
+                    <ul>
+                        <li>Touchpoints: Seguimiento de satisfacción, soporte técnico, newsletters, promociones exclusivas</li>
+                        <li>Objetivo: Aumentar lifetime value, retención y referencias</li>
+                        <li>KPI: Repeat purchase rate, NPS, referrals</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- 8. SEGMENTACIÓN ZONAL -->
+            <section class="manual-section reveal" id="segmentacion-zonal">
+                <h2>Segmentación Zonal</h2>
+                <div class="manual-meta">Migrado al sitio |Última actualización: marzo 10, 2023</div>
+                <div class="manual-content">
+                    <h3>Estructura de Territorios</h3>
+                    <p>Argentina se divide en 5 zonas comerciales. Cada zona tiene un gerente de territorio responsable del desarrollo de negocio.</p>
+
+                    <h3>Zona 1: Noroeste (NOA)</h3>
+                    <p><strong>Provincias:</strong> Salta, Jujuy, Tucumán, Catamarca</p>
+                    <ul>
+                        <li>Cultivos principales: Caña de azúcar, tabaco, maíz, soja</li>
+                        <li>Volumen estimado: 8.000 t anuales</li>
+                        <li>Potencial de crecimiento: Medio-Alto</li>
+                        <li>Gerente: [Contacto a definir]</li>
+                    </ul>
+
+                    <h3>Zona 2: Córdoba & San Luis</h3>
+                    <p><strong>Provincias:</strong> Córdoba, San Luis</p>
+                    <ul>
+                        <li>Cultivos principales: Soja, maíz, trigo, sorgo</li>
+                        <li>Volumen estimado: 15.000 t anuales</li>
+                        <li>Potencial de crecimiento: Alto</li>
+                        <li>Gerente: [Contacto a definir]</li>
+                    </ul>
+
+                    <h3>Zona 3: Pampa Húmeda (Núcleo Productivo)</h3>
+                    <p><strong>Provincias:</strong> Buenos Aires, La Pampa</p>
+                    <ul>
+                        <li>Cultivos principales: Soja, maíz, trigo (mayor volumen del país)</li>
+                        <li>Volumen estimado: 35.000 t anuales</li>
+                        <li>Potencial de crecimiento: Medio (mercado maduro)</li>
+                        <li>Gerente: [Contacto a definir]</li>
+                    </ul>
+
+                    <h3>Zona 4: Cuyo</h3>
+                    <p><strong>Provincias:</strong> Mendoza, San Juan</p>
+                    <ul>
+                        <li>Cultivos principales: Uva, frutas, hortalizas, cultivos de regadío</li>
+                        <li>Volumen estimado: 5.000 t anuales</li>
+                        <li>Potencial de crecimiento: Medio</li>
+                        <li>Gerente: [Contacto a definir]</li>
+                    </ul>
+
+                    <h3>Zona 5: Buenos Aires Norte</h3>
+                    <p><strong>Zona:</strong> Área de influencia directa de planta COMIRSA</p>
+                    <ul>
+                        <li>Cultivos principales: Soja, maíz, trigo, girasol</li>
+                        <li>Volumen estimado: 20.000 t anuales</li>
+                        <li>Potencial de crecimiento: Alto (proximidad a planta)</li>
+                        <li>Gerente: [Contacto a definir]</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- 9. PROTOCOLO DE DISTRIBUIDORES -->
+            <section class="manual-section reveal" id="protocolo-distribuidores">
+                <h2>Protocolo de Distribuidores</h2>
+                <div class="manual-meta">Migrado al sitio |Última actualización: agosto 22, 2023</div>
+                <div class="manual-content">
+                    <h3>Propósito</h3>
+                    <p>Este protocolo establece los criterios, derechos y obligaciones de los distribuidores de Agrefert en Argentina.</p>
+
+                    <h3>Clasificación de Distribuidores</h3>
+
+                    <h4>Distribuidor Gold</h4>
+                    <ul>
+                        <li>Volumen mínimo: 2.000 t anuales</li>
+                        <li>Cobertura: Regional (múltiples provincias)</li>
+                        <li>Beneficios: Mejores márgenes, colocación de tanques, capacitación técnica, línea de crédito preferencial</li>
+                        <li>Obligaciones: Desarrollar mercado, reportes mensuales, servicio post-venta</li>
+                    </ul>
+
+                    <h4>Distribuidor Regular</h4>
+                    <ul>
+                        <li>Volumen mínimo: 1.000 t anuales</li>
+                        <li>Cobertura: Local o sub-regional</li>
+                        <li>Beneficios: Márgenes estándar, capacitación técnica, condiciones de pago</li>
+                        <li>Obligaciones: Reportes trimestrales, cumplimiento de estándares de venta</li>
+                    </ul>
+
+                    <h3>Proceso de Selección</h3>
+                    <ol>
+                        <li>Identificación de candidatos</li>
+                        <li>Evaluación de capacidad, solvencia y reputación</li>
+                        <li>Presentación de propuesta comercial</li>
+                        <li>Negociación y firma de acuerdo</li>
+                        <li>Capacitación inicial</li>
+                        <li>Lanzamiento oficial</li>
+                    </ol>
+
+                    <h3>Derechos del Distribuidor</h3>
+                    <ul>
+                        <li>Acceso exclusivo a territorio asignado (sujeto a términos)</li>
+                        <li>Márgenes y condiciones de pago competitivas</li>
+                        <li>Apoyo técnico y comercial de Agrefert</li>
+                        <li>Materiales de marketing y promoción</li>
+                        <li>Capacitación periódica</li>
+                    </ul>
+
+                    <h3>Obligaciones del Distribuidor</h3>
+                    <ul>
+                        <li>Cumplimiento de volúmenes mínimos acordados</li>
+                        <li>Reporte regular de ventas y actividades</li>
+                        <li>Mantenimiento de estándares de calidad y servicio</li>
+                        <li>Promoción activa de productos Agrefert</li>
+                        <li>Respeto por el código de conducta corporativo</li>
+                        <li>Protección de información confidencial</li>
+                    </ul>
+
+                    <h3>Términos de Contrato</h3>
+                    <ul>
+                        <li>Duración: 1 año, renovable</li>
+                        <li>Período de revisión: Semestral</li>
+                        <li>Rescisión: 30 días de notificación</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- 10. POLÍTICA DE COMPRAS -->
+            <section class="manual-section reveal" id="politica-compras">
+                <h2>Política de Compras</h2>
+                <div class="manual-meta">Migrado al sitio |Última actualización: septiembre 05, 2023</div>
+                <div class="manual-content">
+                    <h3>Objetivo</h3>
+                    <p>Establecer criterios para la selección de proveedores, negociación de términos y control de gastos en compras de Agrefert.</p>
+
+                    <h3>Principios de Compra</h3>
+                    <ul>
+                        <li><strong>Transparencia:</strong> Procesos claros y documentados</li>
+                        <li><strong>Competitividad:</strong> Obtener el mejor valor por dinero</li>
+                        <li><strong>Calidad:</strong> Materiales y servicios que cumplan estándares</li>
+                        <li><strong>Eficiencia:</strong> Optimizar plazos de entrega y costos logísticos</li>
+                        <li><strong>Sostenibilidad:</strong> Preferencia por proveedores responsables</li>
+                    </ul>
+
+                    <h3>Clasificación de Compras</h3>
+
+                    <h4>Compras Operacionales</h4>
+                    <p>Materias primas, insumos de producción, servicios directos. Requieren cotización de 3 proveedores.</p>
+
+                    <h4>Compras de Capital</h4>
+                    <p>Equipos, infraestructura, activos fijos. Requieren aprobación de dirección y análisis de ROI.</p>
+
+                    <h4>Compras de Servicios</h4>
+                    <p>Consultoría, publicidad, servicios administrativos. Evaluación de expertise y referencias.</p>
+
+                    <h3>Proceso de Selección de Proveedores</h3>
+                    <ol>
+                        <li>Identificación de necesidad</li>
+                        <li>Definición de especificaciones</li>
+                        <li>Solicitud de cotizaciones (RFQ)</li>
+                        <li>Evaluación de propuestas</li>
+                        <li>Negociación de términos</li>
+                        <li>Firma de contrato</li>
+                        <li>Seguimiento y evaluación</li>
+                    </ol>
+
+                    <h3>Límites de Aprobación</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Monto</th>
+                                <th>Aprobación Requerida</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Hasta ARS 50.000</td>
+                                <td>Jefe de Departamento</td>
+                            </tr>
+                            <tr>
+                                <td>ARS 50.000 - ARS 200.000</td>
+                                <td>Gerente Comercial / Administrativo</td>
+                            </tr>
+                            <tr>
+                                <td>ARS 200.000 - ARS 500.000</td>
+                                <td>Director de Área</td>
+                            </tr>
+                            <tr>
+                                <td>Más de ARS 500.000</td>
+                                <td>CEO / Consejo Directivo</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h3>Pagos a Proveedores</h3>
+                    <ul>
+                        <li><strong>Términos estándar:</strong> 30 días desde recepción de factura</li>
+                        <li><strong>Descuentos por pronto pago:</strong> 2% por pago dentro de 10 días</li>
+                        <li><strong>Método de pago:</strong> Transferencia bancaria, cheque, tarjeta corporativa (según caso)</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- 11. PROTOCOLO MONOPRODUCTO -->
+            <section class="manual-section reveal" id="protocolo-monoproducto">
+                <h2>Protocolo Monoproducto</h2>
+                <div class="manual-meta">Migrado al sitio |Última actualización: octubre 12, 2023</div>
+                <div class="manual-content">
+                    <h3>Objetivo del Protocolo</h3>
+                    <p>Establecer los procedimientos para la producción de un único producto en la planta, garantizando calidad, eficiencia y cumplimiento normativo.</p>
+
+                    <h3>Condiciones Previas a Monoproducto</h3>
+                    <ul>
+                        <li>Confirmación de orden de producción</li>
+                        <li>Disponibilidad de materias primas certificadas</li>
+                        <li>Calibración de equipos</li>
+                        <li>Personal capacitado asignado</li>
+                    </ul>
+
+                    <h3>Fases de Producción</h3>
+
+                    <h4>Fase 1: Limpieza y Preparación</h4>
+                    <ul>
+                        <li>Limpieza exhaustiva de reactores y tuberías</li>
+                        <li>Verificación de ausencia de producto anterior</li>
+                        <li>Test de compatibilidad</li>
+                        <li>Documentación de limpieza</li>
+                    </ul>
+
+                    <h4>Fase 2: Carga de Materias Primas</h4>
+                    <ul>
+                        <li>Pesaje y verificación de materiales</li>
+                        <li>Ingreso secuencial según fórmula</li>
+                        <li>Monitoreo de temperatura y presión</li>
+                        <li>Registro en bitácora de producción</li>
+                    </ul>
+
+                    <h4>Fase 3: Reacción y Síntesis</h4>
+                    <ul>
+                        <li>Tiempo de reacción controlado</li>
+                        <li>Verificación de parámetros cada 15 minutos</li>
+                        <li>Ajustes si es necesario</li>
+                    </ul>
+
+                    <h4>Fase 4: Enfriamiento y Acabado</h4>
+                    <ul>
+                        <li>Descenso controlado de temperatura</li>
+                        <li>Filtración (si aplica)</li>
+                        <li>Traslado a depósito de almacenamiento</li>
+                    </ul>
+
+                    <h3>Control de Calidad</h3>
+                    <ul>
+                        <li>Muestreo cada 500 litros producidos</li>
+                        <li>Análisis de densidad, pH, concentración de nutrientes</li>
+                        <li>Registro de resultados</li>
+                        <li>Rechazo si no cumple especificaciones</li>
+                    </ul>
+
+                    <h3>Documentación</h3>
+                    <ul>
+                        <li>Orden de Producción (OP)</li>
+                        <li>Bitácora de Producción</li>
+                        <li>Certificado de Análisis</li>
+                        <li>Registros de Seguridad</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- 12. PROTOCOLO EXTRACCIÓN DE MUESTRA -->
+            <section class="manual-section reveal" id="protocolo-muestra">
+                <h2>Protocolo Extracción de Muestra</h2>
+                <div class="manual-meta">Migrado al sitio |Última actualización: noviembre 08, 2023</div>
+                <div class="manual-content">
+                    <h3>Propósito</h3>
+                    <p>Estandarizar el proceso de extracción de muestras de productos para análisis de calidad y cumplimiento normativo.</p>
+
+                    <h3>Tipos de Muestreo</h3>
+
+                    <h4>Muestreo de Lotes de Producción</h4>
+                    <p>Durante o después de la fabricación para verificar calidad del producto.</p>
+                    <ul>
+                        <li>Frecuencia: Cada 500 litros (líquidos) o 1 tonelada (sólidos)</li>
+                        <li>Cantidad: 500 mL (líquido) o 1 kg (sólido)</li>
+                        <li>Responsable: Operador de Planta</li>
+                    </ul>
+
+                    <h4>Muestreo de Materias Primas</h4>
+                    <p>Al recibir proveedores para verificar conformidad de entrada.</p>
+                    <ul>
+                        <li>Frecuencia: Con cada recepción</li>
+                        <li>Cantidad: 1 kg o 1 litro</li>
+                        <li>Responsable: Recepcionista / Inspector de Entrada</li>
+                    </ul>
+
+                    <h4>Muestreo de Producto Terminado</h4>
+                    <p>Antes del despacho al cliente.</p>
+                    <ul>
+                        <li>Frecuencia: Cada carga (camión)</li>
+                        <li>Cantidad: 500 mL / 1 kg</li>
+                        <li>Responsable: Supervisor de Despacho</li>
+                    </ul>
+
+                    <h3>Procedimiento de Extracción</h3>
+
+                    <h4>Para Productos Líquidos</h4>
+                    <ol>
+                        <li>Utilizar frasco estéril de vidrio con tapa hermética</li>
+                        <li>Enjuagar frasco con el producto (descartar)</li>
+                        <li>Llenar hasta el cuello del frasco</li>
+                        <li>Cerrar herméticamente</li>
+                        <li>Etiquetar con: producto, lote, fecha, hora, responsable</li>
+                        <li>Almacenar en lugar fresco y oscuro</li>
+                    </ol>
+
+                    <h4>Para Productos Sólidos</h4>
+                    <ol>
+                        <li>Utilizar bolsa de polipropileno limpia</li>
+                        <li>Extraer muestra de múltiples puntos (inicio, medio, fin)</li>
+                        <li>Cantidad total: 1 kg mínimo</li>
+                        <li>Sellar herméticamente</li>
+                        <li>Etiquetar con información de trazabilidad</li>
+                        <li>Almacenar bajo condiciones ambientales estables</li>
+                    </ol>
+
+                    <h3>Análisis de Laboratorio</h3>
+                    <ul>
+                        <li><strong>Parámetros básicos:</strong> Densidad, pH, humedad, granulometría</li>
+                        <li><strong>Análisis nutricional:</strong> N, P, K, S, micronutrientes</li>
+                        <li><strong>Seguridad:</strong> Metales pesados, contaminantes biológicos</li>
+                        <li><strong>Especificaciones:</strong> Apariencia, olor, aspecto físico</li>
+                    </ul>
+
+                    <h3>Conservación de Muestras de Referencia</h3>
+                    <ul>
+                        <li>Retención mínima: 2 años desde producción</li>
+                        <li>Almacenamiento: Ambiente controlado, protegido de luz directa</li>
+                        <li>Registro: Base de datos de muestras archivadas</li>
+                        <li>Acceso: Solo personal autorizado para auditorías o reclamos</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- 13. JOB DESCRIPTIONS -->
+            <section class="manual-section reveal" id="job-descriptions">
+                <h2>Job Descriptions</h2>
+                <div class="manual-meta">Migrado al sitio |Última actualización: diciembre 15, 2023</div>
+                <div class="manual-content">
+                    <h3>Propósito</h3>
+                    <p>Documentar roles, responsabilidades y requisitos de los principales puestos en Agrefert, facilitando la selección, evaluación y desarrollo de talento.</p>
+
+                    <h3>Estructura Organizacional</h3>
+                    <ul>
+                        <li>CEO / Presidente</li>
+                        <li>Directores de Área (Operaciones, Comercial, Administrativo)</li>
+                        <li>Gerentes de Departamento</li>
+                        <li>Supervisores / Líderes de Equipo</li>
+                        <li>Profesionales / Operarios</li>
+                    </ul>
+
+                    <h3>Proceso de Actualización</h3>
+                    <p>Las Job Descriptions se revisan anualmente o cuando hay cambios significativos en el rol. Los cambios requieren aprobación de Dirección de RRHH.</p>
+
+                    <h3>Componentes de una Job Description</h3>
+                    <ul>
+                        <li><strong>Resumen del Puesto:</strong> Descripción breve del propósito</li>
+                        <li><strong>Responsabilidades Principales:</strong> 5-8 responsabilidades clave</li>
+                        <li><strong>Requisitos:</strong> Educación, experiencia, habilidades técnicas</li>
+                        <li><strong>Habilidades Blandas:</strong> Comunicación, liderazgo, trabajo en equipo</li>
+                        <li><strong>Reporta a:</strong> Línea de autoridad</li>
+                        <li><strong>Supervisa:</strong> Si aplica, equipo bajo su responsabilidad</li>
+                    </ul>
+
+                    <h3>Mantenimiento de JDs</h3>
+                    <p>Cada área es responsable de mantener actualizada su Job Descriptions. Cambios significativos deben ser comunicados a RRHH para registro y archivo central.</p>
+                </div>
+            </section>
+
+    </main>
+</div>
+
+<!-- ─── FOOTER ─── -->
+<footer class="footer">
+    <div class="footer-content container">
+        <div class="footer-brand">
+            <img src="img/logo_fert_white.png" alt="Agrefert" class="footer-logo">
+            <p class="footer-desc">Sitio de induccion para nuevos colaboradores de Agrefert AR SA.</p>
+        </div>
+        <div class="footer-info">
+            <p class="footer-copyright">&copy; 2026 Agrefert AR SA &mdash; Ruta Nacional 9 Km 234, Ramallo, Buenos Aires</p>
+            <p style="opacity:0.35; font-size:0.72rem; margin-top:0.5rem;">Sitio de induccion &mdash; Uso interno</p>
+        </div>
+    </div>
+</footer>
+
+<!-- ─── BACK TO TOP ─── -->
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Volver arriba">&#8593;</button>
+
+<!-- ─── JAVASCRIPT ─── -->
+<script>
+(function() {
+    // Scroll reveal with IntersectionObserver
+    const observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.reveal, .reveal-scale, .reveal-left, .reveal-right').forEach(function(el) { observer.observe(el); });
+
+    // Scroll progress bar
+    var progressBar = document.getElementById('scrollProgress');
+    var backToTop = document.getElementById('backToTop');
+    var topnav = document.getElementById('topnav');
+
+    window.addEventListener('scroll', function() {
+        var scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+        var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        var progress = (scrollTop / docHeight) * 100;
+        progressBar.style.width = progress + '%';
+
+        if (scrollTop > 600) {
+            backToTop.classList.add('visible');
+        } else {
+            backToTop.classList.remove('visible');
+        }
+
+        if (scrollTop > 10) {
+            topnav.classList.add('scrolled');
+        } else {
+            topnav.classList.remove('scrolled');
+        }
+    });
+
+    // Hamburger menu
+    var hamburgerBtn = document.getElementById('hamburgerBtn');
+    var navLinks = document.querySelector('.nav-links');
+    if (hamburgerBtn) {
+        hamburgerBtn.addEventListener('click', function() {
+            navLinks.classList.toggle('open');
+        });
+    }
+
+    // TOC Toggle on mobile
+    var tocToggle = document.getElementById('tocToggle');
+    var tocSidebar = document.getElementById('tocSidebar');
+    if (tocToggle) {
+        tocToggle.addEventListener('click', function() {
+            tocSidebar.classList.toggle('collapsed');
+            tocToggle.classList.toggle('active');
+            tocToggle.textContent = tocSidebar.classList.contains('collapsed') ? '📑 Mostrar Índice' : '📑 Ocultar Índice';
+        });
+    }
+
+    // TOC Active Link Highlighting
+    var scrollTop = 0;
+    window.addEventListener('scroll', function() {
+        scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+        const sections = document.querySelectorAll('.manual-section');
+        const tocLinks = document.querySelectorAll('.manual-toc a');
+
+        let current = '';
+        sections.forEach(section => {
+            const sectionTop = section.offsetTop;
+            if (scrollTop >= sectionTop - 200) {
+                current = section.getAttribute('id');
+            }
+        });
+
+        tocLinks.forEach(link => {
+            link.classList.remove('active');
+            if (link.getAttribute('href').slice(1) === current) {
+                link.classList.add('active');
+            }
+        });
+    });
+
+    // Smooth scroll for TOC links
+    var tocLinks = document.querySelectorAll('.manual-toc a');
+    tocLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+            const targetId = link.getAttribute('href').slice(1);
+            const targetSection = document.getElementById(targetId);
+            if (targetSection) {
+                targetSection.scrollIntoView({ behavior: 'smooth' });
+            }
+        });
+    });
+
+    // Close nav on link click
+    document.querySelectorAll('.nav-links a').forEach(function(link) {
+        link.addEventListener('click', function() {
+            navLinks.classList.remove('open');
+        });
+    });
+})();
+</script>
+
+<script>
+function toggleTheme() {
+    var html = document.documentElement;
+    var current = html.getAttribute('data-theme');
+    var next = current === 'dark' ? 'light' : 'dark';
+    html.setAttribute('data-theme', next);
+    localStorage.setItem('agrefert-theme', next);
+    updateToggleIcon();
+}
+function updateToggleIcon() {
+    var btn = document.getElementById('themeToggle');
+    if (!btn) return;
+    var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    btn.innerHTML = isDark ? '&#9728;' : '&#9790;';
+    btn.title = isDark ? 'Modo claro' : 'Modo oscuro';
+}
+updateToggleIcon();
+
+function openSearch() {
+    document.getElementById('searchModal').classList.add('active');
+    document.getElementById('searchInput').focus();
+}
+
+function closeSearch() {
+    document.getElementById('searchModal').classList.remove('active');
+    document.getElementById('searchInput').value = '';
+    document.getElementById('searchResults').innerHTML = '';
+}
+
+var searchIndex=[{title:'Inicio',page:'index.html',section:'Dashboard de induccion'},{title:'Mision y Vision',page:'empresa.html',section:'Mision, vision y valores'},{title:'Historia',page:'empresa.html',section:'Timeline desde 1999'},{title:'Organigrama',page:'equipo.html',section:'Estructura del equipo'},{title:'Productos',page:'productos.html',section:'Lineas de fertilizantes'},{title:'Documentacion',page:'documentacion.html',section:'Drive y manuales'},{title:'Operaciones',page:'operaciones.html',section:'Planta, KPIs, calendario'},{title:'Manuales',page:'manuales.html',section:'Manuales internos'},{title:'Calendario Agricola',page:'operaciones.html#calendario',section:'Siembra, aplicacion y cosecha por zona'}];
+document.getElementById('searchInput').addEventListener('input',function(e){var q=e.target.value.toLowerCase().trim();var r=document.getElementById('searchResults');if(!q){r.innerHTML='<div class="search-empty">Escribi para buscar...</div>';return}var m=searchIndex.filter(function(i){return i.title.toLowerCase().includes(q)||i.section.toLowerCase().includes(q)});if(!m.length){r.innerHTML='<div class="search-empty">Sin resultados</div>';return}r.innerHTML=m.map(function(i){return '<a href="'+i.page+'" class="search-result-item"><div class="search-result-title">'+i.title+'</div><div class="search-result-desc">'+i.section+'</div></a>'}).join('')});
+
+document.addEventListener('keydown', function(e) {
+    if ((e.ctrlKey || e.metaKey) && e.key === 'k') { e.preventDefault(); openSearch(); }
+    if (e.key === 'Escape') closeSearch();
+});
+
+// Back to Top Button
+var backToTopBtn = document.querySelector('.back-to-top');
+if (backToTopBtn) {
+    window.addEventListener('scroll', function() {
+        if (window.pageYOffset > 600) {
+            backToTopBtn.classList.add('visible');
+        } else {
+            backToTopBtn.classList.remove('visible');
+        }
+    });
+    backToTopBtn.addEventListener('click', function() {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+}
+
+// TOC Link Active State
+var tocLinks = document.querySelectorAll('.manual-toc a[data-section]');
+window.addEventListener('scroll', function() {
+    var fromTop = window.scrollY;
+    tocLinks.forEach(function(link) {
+        var section = document.getElementById(link.getAttribute('data-section'));
+        if (section) {
+            if ((section.offsetTop <= fromTop + 150) && (section.offsetTop + section.offsetHeight > fromTop + 150)) {
+                tocLinks.forEach(function(l) { l.classList.remove('active'); });
+                link.classList.add('active');
+            }
+        }
+    });
+});
+</script>
+</body>
+</html>

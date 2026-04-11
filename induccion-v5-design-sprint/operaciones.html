@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Operaciones — Induccion Agrefert</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Maven+Pro:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="img/logo.png">
+    <meta name="description" content="Planta productiva, logistica, KPIs y calendario agricola">
+    <meta name="theme-color" content="#1BB275">
+    <link rel="stylesheet" href="styles.css">
+    <script>
+        (function(){var t=localStorage.getItem('agrefert-theme');if(t==='dark'){document.documentElement.setAttribute('data-theme','dark')}})();
+    </script>
+</head>
+<body>
+
+<!-- ─── SCROLL PROGRESS ─── -->
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<!-- ─── NAVIGATION ─── -->
+<nav class="topnav" id="topnav">
+    <div class="topnav-inner">
+        <a href="index.html" class="logo"><img src="img/logo.png" alt="Agrefert" class="logo-light"><img src="img/logo_white.png" alt="Agrefert" class="logo-dark"></a>
+        <div class="nav-links">
+            <a href="empresa.html">La Empresa</a>
+            <a href="equipo.html">Equipo</a>
+            <a href="productos.html">Productos</a>
+            <a href="documentacion.html">Documentación</a>
+            <a href="operaciones.html" class="current">Operaciones</a>
+            <a href="manuales.html">Manuales</a>
+        </div>
+        <div class="nav-actions">
+            <button class="search-trigger" onclick="openSearch()" aria-label="Buscar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg><span class="search-shortcut">⌘K</span></button>
+            <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" aria-label="Cambiar tema">☾</button>
+            <button class="hamburger" id="hamburgerBtn" aria-label="Menu"><span></span><span></span><span></span></button>
+        </div>
+    </div>
+</nav>
+
+<!-- ─── SEARCH MODAL ─── -->
+<div class="search-modal" id="searchModal">
+    <div class="search-overlay" onclick="closeSearch()"></div>
+    <div class="search-container">
+        <div class="search-input-wrap">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+            </svg>
+            <input type="text" id="searchInput" placeholder="Buscar en toda la induccion..." autocomplete="off">
+            <kbd>ESC</kbd>
+        </div>
+        <div class="search-results" id="searchResults">
+            <div class="search-empty">Escribi para buscar en todas las secciones...</div>
+        </div>
+    </div>
+</div>
+
+<!-- ─── PAGE HEADER ─── -->
+<div class="page-header">
+    <div class="page-header-content">
+        <div class="breadcrumb reveal">
+            <a href="index.html">Inicio</a>
+            <span>/</span>
+            <span>Operaciones</span>
+        </div>
+        <h1 class="reveal">Operaciones</h1>
+        <p class="page-subtitle reveal">Cómo funciona nuestra planta, el flujo operativo y el calendario agrícola</p>
+    </div>
+</div>
+
+<!-- ─── PLANTA SECTION ─── -->
+<section id="planta">
+    <div class="container">
+        <div class="reveal">
+            <span class="section-tag">Infraestructura</span>
+            <h2 class="section-title">Nuestra Planta</h2>
+            <div class="section-divider"></div>
+            <p class="section-subtitle">Complejo Industrial Ramallo &ndash; San Nicolas (COMIRSA), Buenos Aires</p>
+        </div>
+
+        <div class="card-grid">
+            <div class="card reveal stagger-1">
+                <h3><span class="icon-circle">&#127981;</span> Infraestructura</h3>
+                <p>Predio de 50.000 m2 con planta totalmente automatizada. Ubicacion: Av. Central Energia Argentina 480, COMIRSA. 3 depositos para fertilizante solido no peligroso (45.000 t) + 1 deposito de nitrato de amonio (10.000 t, certificado ANMaC). Total solidos: 52.000 t. Liquidos: 4.500 t.</p>
+            </div>
+            <div class="card reveal stagger-2">
+                <h3><span class="icon-circle">&#9881;</span> Capacidad Productiva</h3>
+                <p>Liquid blends: 820 t/dia (2da linea de reactores instalada en 2025, +70% capacidad). Solid blends: 150 t/dia. Despacho: +80.000 t/ano, 40 camiones diarios de fertilizantes liquidos. Mezcladora nueva para mezclas fisicas (2026).</p>
+            </div>
+            <div class="card reveal stagger-3">
+                <h3><span class="icon-circle">&#128230;</span> Logistica y Despachos</h3>
+                <p>82.588 t despachadas en 2025 (record). 66.000 t recibidas desde buques directamente en planta. Nuevo equipo de despacho a granel (+50% productividad). Menor descarte por desterronador. Planificacion con sistema de cupos y respuesta a cupos del mismo dia.</p>
+            </div>
+            <div class="card reveal stagger-4">
+                <h3><span class="icon-circle">&#127942;</span> Hitos de Planta 2025</h3>
+                <p>Record anual de despachos totales. Puesta en marcha del 2do reactor de liquidos. Produccion estable de Zurko 28-5. Consolidacion de mandos medios en administracion, balanza y supervision. Operacion en dos turnos. Reduccion de horas extra y operacion fines de semana.</p>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- ─── PROCESS FLOW ─── -->
+<section id="proceso" class="alt-bg">
+    <div class="container">
+        <div class="reveal">
+            <span class="section-tag">Flujo Operativo</span>
+            <h2 class="section-title">Flujo de Operaciones</h2>
+            <div class="section-divider"></div>
+            <p class="section-subtitle">Ciclo completo de importacion, produccion y despacho</p>
+        </div>
+
+        <div class="process-flow reveal">
+            <div class="flow-step reveal stagger-1">
+                <div class="flow-icon">🚢</div>
+                <h4>Importación</h4>
+                <p>Buques de materia prima arriban directamente a COMIRSA. 62.824 t en 2025 desde puertos internacionales. Zona Franca. Despacho directo a planta.</p>
+            </div>
+
+            <div class="flow-arrow">→</div>
+
+            <div class="flow-step reveal stagger-2">
+                <div class="flow-icon">🏭</div>
+                <h4>Recepción en Planta</h4>
+                <p>Descarga desde buques con sistemas de bombeo. Analítica de materias primas. Trazabilidad completa. Recepción gravimétrica certificada.</p>
+            </div>
+
+            <div class="flow-arrow">→</div>
+
+            <div class="flow-step reveal stagger-3">
+                <div class="flow-icon">📦</div>
+                <h4>Almacenamiento</h4>
+                <p>Depósitos especializados según tipo: sólidos (52.000 t), líquidos (4.500 t). Control de humedad y estabilidad. Inventario en tiempo real.</p>
+            </div>
+
+            <div class="flow-arrow">→</div>
+
+            <div class="flow-step reveal stagger-4">
+                <div class="flow-icon">⚗️</div>
+                <h4>Elaboración/Mezcla</h4>
+                <p>Mezclas líquidas: 820 t/día. Mezclas sólidas: 150 t/día. Control automático de formulaciones. ISO 9001:2015 en proceso.</p>
+            </div>
+
+            <div class="flow-arrow">→</div>
+
+            <div class="flow-step reveal stagger-5">
+                <div class="flow-icon">🚚</div>
+                <h4>Despacho</h4>
+                <p>82.588 t despachadas en 2025. 40 camiones diarios de fertilizantes líquidos. Nuevo equipo de despacho a granel (+50% productividad).</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ─── CIFRAS OPERATIVAS ─── -->
+<section id="numeros">
+    <div class="container">
+        <div class="reveal">
+            <span class="section-tag">Cifras</span>
+            <h2 class="section-title">Cifras Operativas 2025/26</h2>
+            <div class="section-divider"></div>
+            <p class="section-subtitle">Metricas clave de planta, despacho e importaciones</p>
+        </div>
+
+        <div class="kpi-grid">
+            <div class="kpi-card reveal stagger-1"><span class="kpi-value">200.000 t</span><span class="kpi-label">Capacidad: t/año</span></div>
+            <div class="kpi-card reveal stagger-2"><span class="kpi-value">82.588 t</span><span class="kpi-label">Despachos 2025</span></div>
+            <div class="kpi-card reveal stagger-3"><span class="kpi-value">40</span><span class="kpi-label">Camiones/día pico</span></div>
+            <div class="kpi-card reveal stagger-4"><span class="kpi-value">+70%</span><span class="kpi-label">2da línea reactores</span></div>
+            <div class="kpi-card reveal stagger-5"><span class="kpi-value">17</span><span class="kpi-label">Buques importados 2025</span></div>
+            <div class="kpi-card reveal stagger-6"><span class="kpi-value">3.888 t</span><span class="kpi-label">Record despacho/día</span></div>
+        </div>
+    </div>
+</section>
+
+<!-- ─── CONTEXTO COMERCIAL ─── -->
+<section id="operaciones" class="alt-bg">
+    <div class="container">
+        <div class="reveal">
+            <span class="section-tag">Comercio Exterior</span>
+            <h2 class="section-title">Contexto Comercial para Operaciones</h2>
+            <div class="section-divider"></div>
+            <p class="section-subtitle">Para entender las operaciones, es útil conocer cómo se estructura la venta: segmentacion de clientes, zonas y proceso de venta</p>
+        </div>
+
+        <h3 style="color:var(--text-primary); margin-bottom:1rem; font-weight:700;" class="reveal">Segmentacion por Tamano</h3>
+        <div class="seg-grid">
+            <div class="seg-card reveal stagger-1">
+                <h4>Cuenta Nacional</h4>
+                <span class="seg-vol">>5.000 t/ano</span>
+                <p>Pago a 30 dias. Buscan disponibilidad, flexibilidad y calidad. Valoran precios bajos. Se cobra almacenaje.</p>
+            </div>
+            <div class="seg-card reveal stagger-2">
+                <h4>Distribuidor Gold</h4>
+                <span class="seg-vol">>2.000 t/ano</span>
+                <p>Desarrollan mercado. Buenos precios, colocacion de tanques, charlas tecnicas y financiacion.</p>
+            </div>
+            <div class="seg-card reveal stagger-3">
+                <h4>Distribuidor</h4>
+                <span class="seg-vol">>1.000 t/ano</span>
+                <p>Red de distribucion regional. Acceso al portfolio completo de productos Agrefert.</p>
+            </div>
+            <div class="seg-card reveal stagger-4">
+                <h4>Productor Gold</h4>
+                <span class="seg-vol">>500 t/ano</span>
+                <p>Dispuestos a realizar ensayos. Tanques, charlas tecnicas y financiacion con respaldo.</p>
+            </div>
+            <div class="seg-card reveal stagger-5">
+                <h4>Productor</h4>
+                <span class="seg-vol">Min. 1 camion</span>
+                <p>Compra directa. Precios de lista.</p>
+            </div>
+        </div>
+
+        <h3 style="color:var(--text-primary); margin: 2.5rem 0 1rem; font-weight:700;" class="reveal">Zonas Comerciales</h3>
+        <div class="seg-grid">
+            <div class="seg-card reveal stagger-1"><h4>Zona 1: Norte</h4><p>Salta, Jujuy, Tucuman</p></div>
+            <div class="seg-card reveal stagger-2"><h4>Zona 2: Cordoba & San Luis</h4><p>Region centro-oeste</p></div>
+            <div class="seg-card reveal stagger-3"><h4>Zona 3: Pampa Humeda</h4><p>Nucleo productivo principal</p></div>
+            <div class="seg-card reveal stagger-4"><h4>Zona 4: Cuyo</h4><p>Mendoza, San Juan</p></div>
+            <div class="seg-card reveal stagger-5"><h4>Zona 5: Buenos Aires Norte</h4><p>Zona de influencia directa de planta</p></div>
+        </div>
+
+        <h3 style="color:var(--text-primary); margin: 2.5rem 0 1rem; font-weight:700;" class="reveal">Proceso de Venta</h3>
+        <div class="reveal" style="display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center; justify-content:center; margin-bottom:1rem;">
+            <div style="background:var(--accent-green-subtle); padding:0.65rem 1.1rem; border-radius:8px; font-size:0.85rem; font-weight:600; color:var(--text-primary);">Prospecto</div>
+            <span style="color:var(--brand-green); font-weight:700;">&rarr;</span>
+            <div style="background:var(--accent-green-subtle); padding:0.65rem 1.1rem; border-radius:8px; font-size:0.85rem; font-weight:600; color:var(--text-primary);">Contacto inicial</div>
+            <span style="color:var(--brand-green); font-weight:700;">&rarr;</span>
+            <div style="background:var(--accent-green-subtle); padding:0.65rem 1.1rem; border-radius:8px; font-size:0.85rem; font-weight:600; color:var(--text-primary);">Calificacion</div>
+            <span style="color:var(--brand-green); font-weight:700;">&rarr;</span>
+            <div style="background:var(--accent-green-subtle); padding:0.65rem 1.1rem; border-radius:8px; font-size:0.85rem; font-weight:600; color:var(--text-primary);">Envio de info</div>
+            <span style="color:var(--brand-green); font-weight:700;">&rarr;</span>
+            <div style="background:var(--accent-green-subtle); padding:0.65rem 1.1rem; border-radius:8px; font-size:0.85rem; font-weight:600; color:var(--text-primary);">Reunion</div>
+            <span style="color:var(--brand-green); font-weight:700;">&rarr;</span>
+            <div style="background:var(--accent-green-subtle); padding:0.65rem 1.1rem; border-radius:8px; font-size:0.85rem; font-weight:600; color:var(--text-primary);">Cotizacion</div>
+            <span style="color:var(--brand-green); font-weight:700;">&rarr;</span>
+            <div style="background:var(--brand-green); padding:0.65rem 1.1rem; border-radius:8px; font-size:0.85rem; font-weight:700; color:white; box-shadow: 0 2px 8px rgba(27,178,117,0.25);">Nota de Venta</div>
+        </div>
+        <div class="prose reveal" style="text-align:center; margin: 0 auto;">
+            <p style="font-size:0.88rem;">Formas de cobro: Contado | Financiado | Canje | Tarjetas Agro | Compensacion de facturas | Cuenta y Orden</p>
+        </div>
+    </div>
+</section>
+
+<!-- ─── COMEX ─── -->
+<section id="comex">
+    <div class="container">
+        <div class="reveal">
+            <span class="section-tag">Comercio Exterior</span>
+            <h2 class="section-title">Comercio Exterior</h2>
+            <div class="section-divider"></div>
+            <p class="section-subtitle">Comparativo de importaciones 2024 vs 2025 — principales productos</p>
+        </div>
+
+        <div class="reveal" style="margin-bottom: 1.5rem;">
+            <p style="font-size: 0.95rem; color: var(--text-secondary); padding: 1rem; background: var(--surface-secondary); border-left: 3px solid var(--brand-green); border-radius: 6px;">
+                <strong>Importaciones 2025:</strong> Detalle de materias primas importadas por COMIRSA (Zona Franca). Total: 62.824 toneladas en 17 buques, 13,9% superior a 2024. Principales productos: Urea Granulada, MAP y Sulfato de Amonio.
+            </p>
+        </div>
+
+        <div class="reveal" style="overflow-x:auto; border-radius:var(--radius-lg); border:1px solid var(--border-light); box-shadow: var(--shadow-md);">
+            <table class="import-table">
+                <thead><tr><th>Producto</th><th style="text-align:right;">2024 (t)</th><th style="text-align:right;">2025 (t)</th><th style="text-align:right;">Var.</th></tr></thead>
+                <tbody>
+                    <tr><td>Urea Granulada</td><td class="number">24.038</td><td class="number">28.050</td><td class="number" style="color:var(--brand-green);">+4.012</td></tr>
+                    <tr><td>Urea Perlada</td><td class="number">10.500</td><td class="number">10.400</td><td class="number" style="color:#c53030;">-100</td></tr>
+                    <tr><td>Nitrato de Amonio</td><td class="number">11.730</td><td class="number">10.174</td><td class="number" style="color:#c53030;">-1.556</td></tr>
+                    <tr><td>Sulfato de Amonio Granulado</td><td class="number">4.883</td><td class="number">5.500</td><td class="number" style="color:var(--brand-green);">+617</td></tr>
+                    <tr><td>MAP</td><td class="number">1.930</td><td class="number">2.750</td><td class="number" style="color:var(--brand-green);">+820</td></tr>
+                    <tr><td>MAP 10-50</td><td class="number">&mdash;</td><td class="number">2.000</td><td class="number" style="color:var(--brand-green);">Nuevo</td></tr>
+                    <tr><td>Chacarero 8-40-0-5S-8Ca</td><td class="number">2.000</td><td class="number">2.500</td><td class="number" style="color:var(--brand-green);">+500</td></tr>
+                    <tr><td>Cloruro de Potasio Granulado</td><td class="number">&mdash;</td><td class="number">1.450</td><td class="number" style="color:var(--brand-green);">Nuevo</td></tr>
+                    <tr style="font-weight:700; background:var(--accent-green-subtle);"><td>Total</td><td class="number">55.181</td><td class="number">62.824</td><td class="number" style="color:var(--brand-green);">+7.643</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="prose reveal" style="margin-top:1.75rem;">
+            <p>Argentina importo mas de 3,4 Mt de fertilizantes en 2025 (+19% interanual). Urea + MAP explicaron el 56% del volumen. Agrefert diversifico origenes para sostener abastecimiento, manejando ventanas de compra y stock estrategico.</p>
+        </div>
+    </div>
+</section>
+
+<!-- ─── CALENDARIO AGRICOLA INTERACTIVO ─── -->
+<section id="calendario" class="alt-bg">
+    <div class="container">
+        <div class="reveal">
+            <span class="section-tag">Calendario</span>
+            <h2 class="section-title">Calendario Agricola Interactivo</h2>
+            <div class="section-divider"></div>
+            <p class="section-subtitle">Siembra, aplicaciones y cosecha por zona productiva y cultivo</p>
+        </div>
+
+        <!-- Filters -->
+        <div class="cal-filters reveal">
+            <div class="cal-filter-group">
+                <label class="cal-filter-label">Zona productiva</label>
+                <div class="cal-filter-chips" id="zoneFilters">
+                    <button class="cal-chip active" data-zone="all">Todas</button>
+                    <button class="cal-chip" data-zone="pampeana-norte">Pampeana Norte</button>
+                    <button class="cal-chip" data-zone="pampeana-sur">Pampeana Sur</button>
+                    <button class="cal-chip" data-zone="nea">NEA</button>
+                    <button class="cal-chip" data-zone="noa">NOA</button>
+                    <button class="cal-chip" data-zone="cuyo">Cuyo</button>
+                </div>
+            </div>
+            <div class="cal-filter-group">
+                <label class="cal-filter-label">Cultivo</label>
+                <div class="cal-filter-chips" id="cropFilters">
+                    <button class="cal-chip active" data-crop="all">Todos</button>
+                    <button class="cal-chip" data-crop="trigo">Trigo</button>
+                    <button class="cal-chip" data-crop="maiz">Maiz</button>
+                    <button class="cal-chip" data-crop="soja">Soja</button>
+                    <button class="cal-chip" data-crop="girasol">Girasol</button>
+                    <button class="cal-chip" data-crop="cebada">Cebada</button>
+                    <button class="cal-chip" data-crop="sorgo">Sorgo</button>
+                    <button class="cal-chip" data-crop="mani">Mani</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Active filter summary -->
+        <div class="cal-active-filter reveal" id="calActiveFilter"></div>
+
+        <!-- Calendar grid -->
+        <div class="cal-wrapper reveal">
+            <div class="cal-scroll">
+                <table class="cal-table" id="calTable">
+                    <thead>
+                        <tr>
+                            <th class="cal-th-crop">Cultivo</th>
+                            <th class="cal-th-zone">Zona</th>
+                            <th>Abr</th><th>May</th><th>Jun</th>
+                            <th>Jul</th><th>Ago</th><th>Sep</th>
+                            <th>Oct</th><th>Nov</th><th>Dic</th>
+                            <th>Ene</th><th>Feb</th><th>Mar</th>
+                        </tr>
+                    </thead>
+                    <tbody id="calBody"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Legend -->
+        <div class="cal-legend reveal">
+            <div class="cal-legend-item"><span class="cal-legend-dot cal-dot-siembra"></span> Siembra</div>
+            <div class="cal-legend-item"><span class="cal-legend-dot cal-dot-aplicacion"></span> Fertilizacion / Aplicacion</div>
+            <div class="cal-legend-item"><span class="cal-legend-dot cal-dot-cosecha"></span> Cosecha</div>
+            <div class="cal-legend-item cal-legend-sep"></div>
+            <div class="cal-legend-item"><span class="cal-legend-tag cal-tag-fina">Fina</span> Campana fina (invierno)</div>
+            <div class="cal-legend-item"><span class="cal-legend-tag cal-tag-gruesa">Gruesa</span> Campana gruesa (verano)</div>
+        </div>
+
+        <!-- Zone detail card -->
+        <div class="cal-zone-detail reveal" id="calZoneDetail" style="display:none;">
+            <div class="cal-zone-detail-header">
+                <h3 id="calZoneTitle"></h3>
+                <button class="cal-zone-close" onclick="document.getElementById('calZoneDetail').style.display='none'">&times;</button>
+            </div>
+            <div class="cal-zone-detail-body" id="calZoneBody"></div>
+        </div>
+
+        <div class="prose reveal" style="margin-top:1.75rem;">
+            <p>La campana <strong>fina</strong> (trigo, cebada, colza) se siembra mayo-julio y cosecha noviembre-enero. La campana <strong>gruesa</strong> (soja, maiz, girasol, sorgo) se siembra septiembre-enero y cosecha marzo-junio. Es posible hacer doble cultivo (ej: Trigo &rarr; Soja de 2da). Las fechas varian segun la zona productiva, condiciones climaticas y latitud. Selecciona una zona y cultivo para ver el detalle especifico.</p>
+        </div>
+    </div>
+</section>
+
+<style>
+
+/* ═══ PROCESS FLOW ═══ */
+.process-flow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    align-items: stretch;
+    justify-content: center;
+    margin-bottom: 2rem;
+}
+
+.flow-step {
+    flex: 0 1 160px;
+    padding: 1.5rem;
+    background: var(--surface-primary);
+    border: 1.5px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    text-align: center;
+    transition: all 0.3s var(--ease-spring);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.flow-step:hover {
+    border-color: var(--brand-green);
+    box-shadow: 0 8px 24px rgba(27,178,117,0.12);
+    transform: translateY(-4px);
+}
+
+.flow-icon {
+    font-size: 2.5rem;
+    line-height: 1;
+}
+
+.flow-step h4 {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 0.25rem 0 0 0;
+}
+
+.flow-step p {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    line-height: 1.4;
+    margin: 0.5rem 0 0 0;
+}
+
+.flow-arrow {
+    font-size: 1.5rem;
+    color: var(--brand-green);
+    font-weight: 700;
+    align-self: center;
+    flex: 0 0 auto;
+    opacity: 0.4;
+}
+
+@media (max-width: 768px) {
+    .process-flow {
+        gap: 1rem;
+    }
+    .flow-step {
+        flex: 0 1 130px;
+        padding: 1rem;
+    }
+    .flow-arrow {
+        transform: rotate(90deg);
+    }
+}
+
+/* ═══ INTERACTIVE CALENDAR ═══ */
+.cal-filters {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-5);
+    margin-bottom: var(--sp-6);
+}
+.cal-filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-3);
+}
+.cal-filter-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-tertiary);
+}
+.cal-filter-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.cal-chip {
+    padding: 6px 14px;
+    border-radius: 99px;
+    border: 1px solid var(--border-light);
+    background: var(--surface-primary);
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s var(--ease-out);
+    font-family: inherit;
+    white-space: nowrap;
+}
+.cal-chip:hover {
+    border-color: var(--accent-green);
+    color: var(--accent-green);
+    background: rgba(27,178,117,0.04);
+}
+.cal-chip.active {
+    background: var(--accent-green);
+    color: #fff;
+    border-color: var(--accent-green);
+    box-shadow: 0 2px 8px rgba(27,178,117,0.25);
+}
+.cal-active-filter {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-bottom: var(--sp-4);
+    min-height: 20px;
+}
+.cal-active-filter strong {
+    color: var(--accent-green);
+}
+.cal-wrapper {
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    background: var(--surface-primary);
+}
+.cal-scroll {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+.cal-table {
+    width: 100%;
+    min-width: 900px;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+.cal-table thead {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+}
+.cal-table th {
+    background: var(--surface-secondary);
+    padding: 10px 8px;
+    font-weight: 600;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-secondary);
+    border-bottom: 2px solid var(--border-light);
+    text-align: center;
+    white-space: nowrap;
+}
+.cal-th-crop {
+    text-align: left !important;
+    padding-left: 16px !important;
+    min-width: 140px;
+    position: sticky;
+    left: 0;
+    z-index: 3;
+    background: var(--surface-secondary) !important;
+}
+.cal-th-zone {
+    text-align: left !important;
+    min-width: 120px;
+}
+.cal-table tbody tr {
+    transition: background 0.15s ease;
+}
+.cal-table tbody tr:hover {
+    background: rgba(27,178,117,0.03);
+}
+.cal-table tbody tr:not(:last-child) td {
+    border-bottom: 1px solid var(--border-light);
+}
+.cal-table td {
+    padding: 0;
+    text-align: center;
+    height: 44px;
+    vertical-align: middle;
+    position: relative;
+}
+.cal-table td:first-child {
+    text-align: left;
+    padding-left: 16px;
+    font-weight: 600;
+    color: var(--text-primary);
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    background: var(--surface-primary);
+}
+.cal-table tbody tr:hover td:first-child {
+    background: rgba(27,178,117,0.03);
+}
+.cal-table td:nth-child(2) {
+    text-align: left;
+    padding-left: 8px;
+    font-size: 11px;
+    color: var(--text-tertiary);
+}
+.cal-crop-name {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+.cal-campana-tag {
+    display: inline-block;
+    font-size: 9px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    vertical-align: middle;
+}
+.cal-tag-fina {
+    background: #E8F0FE;
+    color: #1E40AF;
+}
+.cal-tag-gruesa {
+    background: #FFF0E0;
+    color: #C2410C;
+}
+[data-theme="dark"] .cal-tag-fina {
+    background: rgba(59,130,246,0.15);
+    color: #93BBFB;
+}
+[data-theme="dark"] .cal-tag-gruesa {
+    background: rgba(249,115,22,0.15);
+    color: #FDBA74;
+}
+/* Cell fills */
+.cal-cell {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    transition: all 0.2s ease;
+}
+.cal-s {
+    background: rgba(27,178,117,0.12);
+    color: #0D7A4F;
+}
+.cal-a {
+    background: rgba(245,158,11,0.14);
+    color: #B45309;
+}
+.cal-c {
+    background: rgba(239,68,68,0.10);
+    color: #B91C1C;
+}
+[data-theme="dark"] .cal-s {
+    background: rgba(27,178,117,0.18);
+    color: #6EE7B7;
+}
+[data-theme="dark"] .cal-a {
+    background: rgba(245,158,11,0.18);
+    color: #FCD34D;
+}
+[data-theme="dark"] .cal-c {
+    background: rgba(239,68,68,0.15);
+    color: #FCA5A5;
+}
+/* Tooltip on hover */
+.cal-cell[data-tip]:hover::after {
+    content: attr(data-tip);
+    position: absolute;
+    bottom: calc(100% + 6px);
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--surface-invert, #1a1a1a);
+    color: var(--text-invert, #fff);
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 11px;
+    white-space: nowrap;
+    z-index: 10;
+    pointer-events: none;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    font-weight: 500;
+    text-transform: none;
+}
+/* Legend */
+.cal-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: var(--sp-5);
+    padding: var(--sp-4) var(--sp-5);
+    background: var(--surface-primary);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    align-items: center;
+}
+.cal-legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+.cal-legend-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 4px;
+    flex-shrink: 0;
+}
+.cal-dot-siembra { background: rgba(27,178,117,0.3); border: 1px solid rgba(27,178,117,0.5); }
+.cal-dot-aplicacion { background: rgba(245,158,11,0.3); border: 1px solid rgba(245,158,11,0.5); }
+.cal-dot-cosecha { background: rgba(239,68,68,0.25); border: 1px solid rgba(239,68,68,0.4); }
+.cal-legend-tag {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 4px;
+    text-transform: uppercase;
+}
+.cal-legend-sep {
+    width: 1px;
+    height: 20px;
+    background: var(--border-light);
+}
+/* Zone detail card */
+.cal-zone-detail {
+    margin-top: var(--sp-6);
+    background: var(--surface-primary);
+    border: 1px solid var(--accent-green);
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(27,178,117,0.08);
+}
+.cal-zone-detail-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--sp-4) var(--sp-5);
+    background: linear-gradient(135deg, rgba(27,178,117,0.06), rgba(0,191,227,0.04));
+    border-bottom: 1px solid var(--border-light);
+}
+.cal-zone-detail-header h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 0;
+}
+.cal-zone-close {
+    background: none;
+    border: none;
+    font-size: 22px;
+    color: var(--text-tertiary);
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 6px;
+    transition: all 0.15s ease;
+    font-family: inherit;
+}
+.cal-zone-close:hover { background: var(--surface-secondary); color: var(--text-primary); }
+.cal-zone-detail-body {
+    padding: var(--sp-5);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: var(--sp-4);
+}
+.cal-zone-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+.cal-zone-info-label {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-tertiary);
+}
+.cal-zone-info-value {
+    font-size: 14px;
+    color: var(--text-primary);
+    line-height: 1.5;
+}
+/* No results state */
+.cal-no-results {
+    text-align: center;
+    padding: var(--sp-8);
+    color: var(--text-tertiary);
+    font-size: 14px;
+}
+.cal-no-results span { font-size: 28px; display: block; margin-bottom: var(--sp-3); }
+/* Highlight current month */
+.cal-current-month {
+    position: relative;
+}
+.cal-current-month::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-left: 2px solid var(--accent-green);
+    border-right: 2px solid var(--accent-green);
+    pointer-events: none;
+    opacity: 0.4;
+}
+.cal-table thead th.cal-current-month {
+    color: var(--accent-green);
+    background: rgba(27,178,117,0.06);
+}
+/* Row animation */
+.cal-table tbody tr {
+    animation: calRowIn 0.3s var(--ease-spring) both;
+}
+@keyframes calRowIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 768px) {
+    .cal-filter-chips { gap: 6px; }
+    .cal-chip { padding: 5px 10px; font-size: 12px; }
+    .cal-legend { flex-direction: column; gap: 8px; }
+    .cal-legend-sep { display: none; }
+}
+</style>
+
+<script>
+(function() {
+    // ═══ AGRICULTURAL DATA BY ZONE ═══
+    // Months: 0=Abr, 1=May, 2=Jun, 3=Jul, 4=Ago, 5=Sep, 6=Oct, 7=Nov, 8=Dic, 9=Ene, 10=Feb, 11=Mar
+    // Types: S=siembra, A=aplicacion/fertilizacion, C=cosecha
+
+    var calData = [
+        // ─── PAMPEANA NORTE (N Buenos Aires, S Santa Fe, S Cordoba, Entre Rios) ───
+        { crop:'Trigo', campana:'fina', zone:'pampeana-norte', months:{1:'S',2:'S',3:'A',4:'A',8:'C',9:'C'}, tips:{1:'Siembra optima',2:'Siembra tardia',3:'N en macollaje',4:'N cobertura',8:'Cosecha temprana',9:'Cosecha tardia'} },
+        { crop:'Cebada', campana:'fina', zone:'pampeana-norte', months:{1:'S',2:'S',3:'A',8:'C',9:'C'}, tips:{1:'Siembra cervecera',2:'Siembra',3:'N macollaje',8:'Cosecha',9:'Cosecha tardia'} },
+        { crop:'Maiz Temprano', campana:'gruesa', zone:'pampeana-norte', months:{5:'S',6:'S',3:'A',4:'A',10:'C',11:'C'}, tips:{5:'Siembra temprana',6:'Siembra',3:'N en V6',4:'N cobertura',10:'Cosecha',11:'Cosecha tardia'} },
+        { crop:'Maiz Tardio', campana:'gruesa', zone:'pampeana-norte', months:{7:'S',8:'S',9:'A',10:'A',0:'C',1:'C'}, tips:{7:'Siembra tardia',8:'Siembra',9:'N en V6',10:'N cobertura',0:'Cosecha',1:'Cosecha tardia'} },
+        { crop:'Soja 1ra', campana:'gruesa', zone:'pampeana-norte', months:{6:'S',7:'S',8:'A',11:'C',0:'C'}, tips:{6:'Siembra optima',7:'Siembra',8:'PS arrancador',11:'Cosecha temprana',0:'Cosecha'} },
+        { crop:'Soja 2da', campana:'gruesa', zone:'pampeana-norte', months:{8:'S',9:'S',10:'A',1:'C',2:'C'}, tips:{8:'Siembra sobre trigo',9:'Siembra',10:'PS arrancador',1:'Cosecha',2:'Cosecha tardia'} },
+        { crop:'Girasol', campana:'gruesa', zone:'pampeana-norte', months:{5:'S',6:'S',7:'A',10:'C',11:'C'}, tips:{5:'Siembra temprana',6:'Siembra optima',7:'N y B en boton',10:'Cosecha',11:'Cosecha tardia'} },
+        { crop:'Sorgo', campana:'gruesa', zone:'pampeana-norte', months:{6:'S',7:'S',8:'A',11:'C',0:'C'}, tips:{6:'Siembra',7:'Siembra tardia',8:'N cobertura',11:'Cosecha',0:'Cosecha tardia'} },
+
+        // ─── PAMPEANA SUR (S Buenos Aires, La Pampa, SE Cordoba) ───
+        { crop:'Trigo', campana:'fina', zone:'pampeana-sur', months:{1:'S',2:'S',3:'S',4:'A',5:'A',9:'C',10:'C'}, tips:{1:'Siembra temprana',2:'Siembra optima',3:'Siembra tardia',4:'N macollaje',5:'N encanazon',9:'Cosecha',10:'Cosecha tardia'} },
+        { crop:'Cebada', campana:'fina', zone:'pampeana-sur', months:{1:'S',2:'S',3:'A',4:'A',9:'C',10:'C'}, tips:{1:'Siembra optima',2:'Siembra tardia',3:'N macollaje',4:'N cobertura',9:'Cosecha',10:'Cosecha tardia'} },
+        { crop:'Maiz Temprano', campana:'gruesa', zone:'pampeana-sur', months:{6:'S',7:'S',4:'A',5:'A',11:'C',0:'C'}, tips:{6:'Siembra temprana',7:'Siembra optima',4:'N en V6',5:'N cobertura',11:'Cosecha',0:'Cosecha tardia'} },
+        { crop:'Soja 1ra', campana:'gruesa', zone:'pampeana-sur', months:{7:'S',8:'S',9:'A',0:'C',1:'C'}, tips:{7:'Siembra optima',8:'Siembra tardia',9:'PS arrancador',0:'Cosecha',1:'Cosecha tardia'} },
+        { crop:'Girasol', campana:'gruesa', zone:'pampeana-sur', months:{5:'S',6:'S',7:'A',8:'A',10:'C',11:'C'}, tips:{5:'Siembra',6:'Siembra optima',7:'N boton floral',8:'B foliar',10:'Cosecha',11:'Cosecha tardia'} },
+
+        // ─── NEA (Chaco, Formosa, Misiones, Corrientes, N Santa Fe, N Entre Rios) ───
+        { crop:'Trigo', campana:'fina', zone:'nea', months:{0:'S',1:'S',2:'A',3:'A',7:'C',8:'C'}, tips:{0:'Pre-siembra',1:'Siembra optima',2:'N macollaje',3:'N cobertura',7:'Cosecha temprana',8:'Cosecha'} },
+        { crop:'Maiz Temprano', campana:'gruesa', zone:'nea', months:{4:'S',5:'S',3:'A',9:'C',10:'C'}, tips:{4:'Siembra temprana',5:'Siembra',3:'N en V6-V8',9:'Cosecha',10:'Cosecha tardia'} },
+        { crop:'Maiz Tardio', campana:'gruesa', zone:'nea', months:{9:'S',10:'S',11:'A',1:'C',2:'C'}, tips:{9:'Siembra tardia',10:'Siembra',11:'N cobertura',1:'Cosecha',2:'Cosecha'} },
+        { crop:'Soja 1ra', campana:'gruesa', zone:'nea', months:{6:'S',7:'S',8:'A',11:'C',0:'C'}, tips:{6:'Siembra temprana',7:'Siembra optima',8:'PS arrancador',11:'Cosecha temprana',0:'Cosecha'} },
+        { crop:'Soja 2da', campana:'gruesa', zone:'nea', months:{8:'S',9:'S',0:'C',1:'C'}, tips:{8:'Siembra sobre trigo',9:'Siembra tardia',0:'Cosecha',1:'Cosecha tardia'} },
+        { crop:'Sorgo', campana:'gruesa', zone:'nea', months:{5:'S',6:'S',7:'A',10:'C',11:'C'}, tips:{5:'Siembra',6:'Siembra optima',7:'N cobertura',10:'Cosecha',11:'Cosecha tardia'} },
+        { crop:'Girasol', campana:'gruesa', zone:'nea', months:{4:'S',5:'S',6:'A',9:'C',10:'C'}, tips:{4:'Siembra temprana',5:'Siembra',6:'N y B aplicacion',9:'Cosecha',10:'Cosecha tardia'} },
+
+        // ─── NOA (Salta, Jujuy, Tucuman, Santiago del Estero, Catamarca) ───
+        { crop:'Trigo', campana:'fina', zone:'noa', months:{1:'S',2:'S',3:'A',8:'C',9:'C'}, tips:{1:'Siembra secano',2:'Siembra bajo riego',3:'N cobertura',8:'Cosecha',9:'Cosecha tardia'} },
+        { crop:'Maiz Temprano', campana:'gruesa', zone:'noa', months:{7:'S',8:'S',9:'A',10:'A',0:'C',1:'C'}, tips:{7:'Siembra bajo riego',8:'Siembra secano',9:'N en V6',10:'N cobertura',0:'Cosecha',1:'Cosecha tardia'} },
+        { crop:'Soja 1ra', campana:'gruesa', zone:'noa', months:{7:'S',8:'S',9:'A',0:'C',1:'C'}, tips:{7:'Siembra optima',8:'Siembra tardia',9:'PS arrancador',0:'Cosecha',1:'Cosecha tardia'} },
+        { crop:'Mani', campana:'gruesa', zone:'noa', months:{6:'S',7:'S',8:'A',11:'C',0:'C'}, tips:{6:'Siembra',7:'Siembra optima',8:'Ca y S foliar',11:'Cosecha',0:'Cosecha tardia'} },
+        { crop:'Sorgo', campana:'gruesa', zone:'noa', months:{7:'S',8:'S',9:'A',0:'C',1:'C'}, tips:{7:'Siembra',8:'Siembra tardia',9:'N cobertura',0:'Cosecha',1:'Cosecha tardia'} },
+
+        // ─── CUYO (Mendoza, San Juan, San Luis) ───
+        { crop:'Trigo', campana:'fina', zone:'cuyo', months:{1:'S',2:'S',3:'A',4:'A',8:'C',9:'C'}, tips:{1:'Siembra bajo riego',2:'Siembra',3:'N macollaje',4:'N encanazon',8:'Cosecha',9:'Cosecha tardia'} },
+        { crop:'Maiz Temprano', campana:'gruesa', zone:'cuyo', months:{6:'S',7:'S',8:'A',9:'A',11:'C',0:'C'}, tips:{6:'Siembra bajo riego',7:'Siembra',8:'N en V6',9:'N cobertura',11:'Cosecha',0:'Cosecha tardia'} },
+        { crop:'Soja 1ra', campana:'gruesa', zone:'cuyo', months:{7:'S',8:'S',9:'A',0:'C',1:'C'}, tips:{7:'Siembra',8:'Siembra optima',9:'PS arrancador',0:'Cosecha',1:'Cosecha tardia'} },
+        { crop:'Mani', campana:'gruesa', zone:'cuyo', months:{6:'S',7:'S',8:'A',11:'C',0:'C'}, tips:{6:'Siembra optima',7:'Siembra tardia',8:'Ca y S',11:'Cosecha',0:'Cosecha tardia'} },
+        { crop:'Sorgo', campana:'gruesa', zone:'cuyo', months:{7:'S',8:'S',9:'A',0:'C',1:'C'}, tips:{7:'Siembra',8:'Siembra',9:'N cobertura',0:'Cosecha',1:'Cosecha'} },
+    ];
+
+    var zoneNames = {
+        'pampeana-norte': 'Pampeana Norte',
+        'pampeana-sur': 'Pampeana Sur',
+        'nea': 'NEA',
+        'noa': 'NOA',
+        'cuyo': 'Cuyo'
+    };
+
+    var zoneInfo = {
+        'pampeana-norte': {
+            provincias: 'N Buenos Aires, S Santa Fe, S Cordoba, Entre Rios',
+            clima: 'Templado humedo, 800-1000 mm anuales',
+            cultivos: 'Soja, Maiz, Trigo, Girasol, Cebada, Sorgo',
+            superficie: '~12M ha agricolas',
+            nota: 'Zona nucleo de mayor productividad. Suelos clase I-III. Doble cultivo Trigo/Soja habitual.'
+        },
+        'pampeana-sur': {
+            provincias: 'S Buenos Aires, La Pampa, SE Cordoba',
+            clima: 'Templado seco a subhumedo, 500-800 mm',
+            cultivos: 'Trigo, Cebada, Girasol, Soja, Maiz',
+            superficie: '~8M ha agricolas',
+            nota: 'Mayor peso de campana fina. Girasol importante. Siembras mas tardias que zona norte.'
+        },
+        'nea': {
+            provincias: 'Chaco, Formosa, Corrientes, Misiones, N Santa Fe, N Entre Rios',
+            clima: 'Subtropical humedo, 900-1600 mm',
+            cultivos: 'Soja, Maiz, Sorgo, Girasol, Trigo, Algodon',
+            superficie: '~6M ha agricolas',
+            nota: 'Ventana de siembra mas temprana. Altas temperaturas aceleran los ciclos. Riesgo de estres hidrico en verano.'
+        },
+        'noa': {
+            provincias: 'Salta, Jujuy, Tucuman, Santiago del Estero, Catamarca',
+            clima: 'Subtropical seco a humedo, 400-1000 mm',
+            cultivos: 'Soja, Maiz, Mani, Trigo, Sorgo, Poroto',
+            superficie: '~4M ha agricolas',
+            nota: 'Cultivo bajo riego en zonas secas. Mani y poroto son diferenciales. Expansion de frontera agricola activa.'
+        },
+        'cuyo': {
+            provincias: 'Mendoza, San Juan, San Luis',
+            clima: 'Arido a semiarido, 200-500 mm (requiere riego)',
+            cultivos: 'Trigo, Maiz, Soja, Mani, Sorgo, Hortalizas',
+            superficie: '~1.5M ha agricolas',
+            nota: 'Agricultura bajo riego predominante. San Luis tiene area de secano en el este. Fruticultura y viticultura complementan.'
+        }
+    };
+
+    var activeZone = 'all';
+    var activeCrop = 'all';
+    var months = ['Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic','Ene','Feb','Mar'];
+    // Current month index in our calendar (Abr=0)
+    var now = new Date();
+    var realMonth = now.getMonth(); // 0=Jan
+    var calMonth = (realMonth + 9) % 12; // Remap: Abr=0, ..., Mar=11
+
+    function renderCalendar() {
+        var tbody = document.getElementById('calBody');
+        var filtered = calData.filter(function(r) {
+            var zoneOk = activeZone === 'all' || r.zone === activeZone;
+            var cropKey = r.crop.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').split(' ')[0];
+            var cropOk = activeCrop === 'all' || cropKey === activeCrop;
+            return zoneOk && cropOk;
+        });
+
+        if (filtered.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="14"><div class="cal-no-results"><span>🌾</span>No hay cultivos para esta combinacion.<br>Proba cambiar los filtros.</div></td></tr>';
+            return;
+        }
+
+        var html = '';
+        filtered.forEach(function(r, idx) {
+            html += '<tr style="animation-delay:' + (idx * 0.04) + 's">';
+            var tagClass = r.campana === 'fina' ? 'cal-tag-fina' : 'cal-tag-gruesa';
+            html += '<td><div class="cal-crop-name">' + r.crop + ' <span class="cal-campana-tag ' + tagClass + '">' + r.campana + '</span></div></td>';
+            html += '<td>' + zoneNames[r.zone] + '</td>';
+
+            for (var m = 0; m < 12; m++) {
+                var type = r.months[m];
+                var tip = r.tips && r.tips[m] ? r.tips[m] : '';
+                var cls = 'cal-current-month';
+                var isCurrentMonth = m === calMonth;
+
+                if (type === 'S') {
+                    html += '<td' + (isCurrentMonth ? ' class="' + cls + '"' : '') + '><div class="cal-cell cal-s"' + (tip ? ' data-tip="' + tip + '"' : '') + '>Siembra</div></td>';
+                } else if (type === 'A') {
+                    html += '<td' + (isCurrentMonth ? ' class="' + cls + '"' : '') + '><div class="cal-cell cal-a"' + (tip ? ' data-tip="' + tip + '"' : '') + '>Aplic.</div></td>';
+                } else if (type === 'C') {
+                    html += '<td' + (isCurrentMonth ? ' class="' + cls + '"' : '') + '><div class="cal-cell cal-c"' + (tip ? ' data-tip="' + tip + '"' : '') + '>Cosecha</div></td>';
+                } else {
+                    html += '<td' + (isCurrentMonth ? ' class="' + cls + '"' : '') + '></td>';
+                }
+            }
+            html += '</tr>';
+        });
+        tbody.innerHTML = html;
+
+        // Highlight current month header
+        var ths = document.querySelectorAll('.cal-table thead th');
+        ths.forEach(function(th, i) {
+            if (i >= 2) {
+                th.classList.toggle('cal-current-month', (i - 2) === calMonth);
+            }
+        });
+
+        // Update filter summary
+        var summary = document.getElementById('calActiveFilter');
+        var parts = [];
+        if (activeZone !== 'all') parts.push('<strong>' + zoneNames[activeZone] + '</strong>');
+        if (activeCrop !== 'all') parts.push('<strong>' + activeCrop.charAt(0).toUpperCase() + activeCrop.slice(1) + '</strong>');
+        summary.innerHTML = parts.length ? 'Mostrando: ' + parts.join(' &middot; ') + ' &mdash; ' + filtered.length + ' registros' : filtered.length + ' cultivos en todas las zonas';
+
+        // Show zone detail if specific zone selected
+        var detail = document.getElementById('calZoneDetail');
+        if (activeZone !== 'all' && zoneInfo[activeZone]) {
+            var z = zoneInfo[activeZone];
+            document.getElementById('calZoneTitle').textContent = zoneNames[activeZone];
+            var bodyHtml = '';
+            bodyHtml += '<div class="cal-zone-info"><div class="cal-zone-info-label">Provincias</div><div class="cal-zone-info-value">' + z.provincias + '</div></div>';
+            bodyHtml += '<div class="cal-zone-info"><div class="cal-zone-info-label">Clima</div><div class="cal-zone-info-value">' + z.clima + '</div></div>';
+            bodyHtml += '<div class="cal-zone-info"><div class="cal-zone-info-label">Cultivos principales</div><div class="cal-zone-info-value">' + z.cultivos + '</div></div>';
+            bodyHtml += '<div class="cal-zone-info"><div class="cal-zone-info-label">Superficie</div><div class="cal-zone-info-value">' + z.superficie + '</div></div>';
+            bodyHtml += '<div class="cal-zone-info" style="grid-column:1/-1"><div class="cal-zone-info-label">Nota</div><div class="cal-zone-info-value">' + z.nota + '</div></div>';
+            document.getElementById('calZoneBody').innerHTML = bodyHtml;
+            detail.style.display = 'block';
+        } else {
+            detail.style.display = 'none';
+        }
+    }
+
+    // Filter click handlers
+    document.getElementById('zoneFilters').addEventListener('click', function(e) {
+        var btn = e.target.closest('.cal-chip');
+        if (!btn) return;
+        this.querySelectorAll('.cal-chip').forEach(function(c) { c.classList.remove('active'); });
+        btn.classList.add('active');
+        activeZone = btn.getAttribute('data-zone');
+        renderCalendar();
+    });
+
+    document.getElementById('cropFilters').addEventListener('click', function(e) {
+        var btn = e.target.closest('.cal-chip');
+        if (!btn) return;
+        this.querySelectorAll('.cal-chip').forEach(function(c) { c.classList.remove('active'); });
+        btn.classList.add('active');
+        activeCrop = btn.getAttribute('data-crop');
+        renderCalendar();
+    });
+
+    // Initial render
+    renderCalendar();
+})();
+</script>
+
+<!-- ─── FOOTER ─── -->
+<footer class="footer">
+    <div class="footer-content container">
+        <div class="footer-brand">
+            <img src="img/logo_fert_white.png" alt="Agrefert" class="footer-logo">
+            <p class="footer-desc">Sitio de induccion para nuevos colaboradores de Agrefert AR SA.</p>
+        </div>
+        <div class="footer-info">
+            <p class="footer-copyright">&copy; 2026 Agrefert AR SA &mdash; Ruta Nacional 9 Km 234, Ramallo, Buenos Aires</p>
+            <p style="opacity:0.35; font-size:0.72rem; margin-top:0.5rem;">Sitio de induccion &mdash; Uso interno</p>
+        </div>
+    </div>
+</footer>
+
+<!-- ─── BACK TO TOP ─── -->
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Volver arriba">&#8593;</button>
+
+<!-- ─── JAVASCRIPT ─── -->
+<script>
+(function() {
+    // Scroll reveal with IntersectionObserver
+    const observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.reveal, .reveal-scale, .reveal-left, .reveal-right').forEach(function(el) { observer.observe(el); });
+
+    // Scroll progress bar
+    var progressBar = document.getElementById('scrollProgress');
+    var backToTop = document.getElementById('backToTop');
+    var topnav = document.getElementById('topnav');
+
+    window.addEventListener('scroll', function() {
+        var scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+        var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        var progress = (scrollTop / docHeight) * 100;
+        progressBar.style.width = progress + '%';
+
+        if (scrollTop > 600) {
+            backToTop.classList.add('visible');
+        } else {
+            backToTop.classList.remove('visible');
+        }
+
+        if (scrollTop > 10) {
+            topnav.classList.add('scrolled');
+        } else {
+            topnav.classList.remove('scrolled');
+        }
+    });
+
+    // Hamburger menu
+    var hamburgerBtn = document.getElementById('hamburgerBtn');
+    var navLinks = document.querySelector('.nav-links');
+    if (hamburgerBtn) {
+        hamburgerBtn.addEventListener('click', function() {
+            navLinks.classList.toggle('open');
+        });
+    }
+
+    // Close menu on link click
+    document.querySelectorAll('.nav-links a').forEach(function(link) {
+        link.addEventListener('click', function() {
+            navLinks.classList.remove('open');
+        });
+    });
+})();
+</script>
+
+<script>
+function toggleTheme() {
+    var html = document.documentElement;
+    var current = html.getAttribute('data-theme');
+    var next = current === 'dark' ? 'light' : 'dark';
+    html.setAttribute('data-theme', next);
+    localStorage.setItem('agrefert-theme', next);
+    updateToggleIcon();
+}
+function updateToggleIcon() {
+    var btn = document.getElementById('themeToggle');
+    if (!btn) return;
+    var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    btn.innerHTML = isDark ? '&#9728;' : '&#9790;';
+    btn.title = isDark ? 'Modo claro' : 'Modo oscuro';
+}
+updateToggleIcon();
+
+function openSearch() {
+    document.getElementById('searchModal').classList.add('active');
+    document.getElementById('searchInput').focus();
+}
+
+function closeSearch() {
+    document.getElementById('searchModal').classList.remove('active');
+    document.getElementById('searchInput').value = '';
+    document.getElementById('searchResults').innerHTML = '';
+}
+
+var searchIndex=[{title:'Inicio',page:'index.html',section:'Dashboard de induccion'},{title:'Mision y Vision',page:'empresa.html',section:'Mision, vision y valores'},{title:'Historia',page:'empresa.html',section:'Timeline desde 1999'},{title:'Organigrama',page:'equipo.html',section:'Estructura del equipo'},{title:'Productos',page:'productos.html',section:'Lineas de fertilizantes'},{title:'Documentacion',page:'documentacion.html',section:'Drive y manuales'},{title:'Operaciones',page:'operaciones.html',section:'Planta, KPIs, calendario'},{title:'Manuales',page:'manuales.html',section:'Manuales internos'},{title:'Calendario Agricola',page:'operaciones.html#calendario',section:'Siembra, aplicacion y cosecha por zona'}];
+document.getElementById('searchInput').addEventListener('input',function(e){var q=e.target.value.toLowerCase().trim();var r=document.getElementById('searchResults');if(!q){r.innerHTML='<div class="search-empty">Escribi para buscar...</div>';return}var m=searchIndex.filter(function(i){return i.title.toLowerCase().includes(q)||i.section.toLowerCase().includes(q)});if(!m.length){r.innerHTML='<div class="search-empty">Sin resultados</div>';return}r.innerHTML=m.map(function(i){return '<a href="'+i.page+'" class="search-result-item"><div class="search-result-title">'+i.title+'</div><div class="search-result-desc">'+i.section+'</div></a>'}).join('')});
+
+document.addEventListener('keydown', function(e) {
+    if ((e.ctrlKey || e.metaKey) && e.key === 'k') { e.preventDefault(); openSearch(); }
+    if (e.key === 'Escape') closeSearch();
+});
+</script>
+</body>
+</html>

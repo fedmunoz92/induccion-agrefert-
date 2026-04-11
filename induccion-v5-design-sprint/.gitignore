@@ -1,0 +1,9 @@
+# Old monolithic file (kept as reference, not for deploy)
+induccion-agrefert.html
+# OS files
+.DS_Store
+Thumbs.db
+# Claude internals
+.claude/
+.auto-memory/
+.remote-plugins/
